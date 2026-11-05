@@ -1,0 +1,37 @@
+schema_version = 1
+scope = "Observed developer environment only; not a built-wheel or release certification"
+observation_date = "2026-11-02"
+distribution = "numpy"
+version = "2.5.4"
+python = "3.14"
+platform = "Linux x86-64"
+notice_source = ".venv/lib/python3.14/site-packages/numpy-2.5.4.dist-info/licenses/LICENSE.txt"
+notice_sha256 = "4860083caa0de2ac3292ca98bd074bd8f45d8b32624e37b1e70a240bff61e488"
+metadata_expression = "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+release_wheel_status = "Not acquired or certified by this observation; tools/licenses/closure.py evaluates actual resolved wheels per target"
+
+[[bundled]]
+name = "OpenBLAS"
+license = "BSD-3-Clause"
+observed_file = "numpy.libs/libscipy_openblas64_-f48b354e.so"
+notice_lines = "40-73"
+
+[[bundled]]
+name = "LAPACK"
+license = "BSD-3-Clause-Open-MPI"
+observed_file = "numpy.libs/libscipy_openblas64_-f48b354e.so"
+notice_lines = "76-128"
+
+[[bundled]]
+name = "GCC runtime library / libgfortran"
+license = "GPL-3.0-or-later WITH GCC-exception-3.1"
+observed_file = "numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0"
+notice_lines = "131-171; complete exception follows"
+policy = "Exact runtime exception preserved and separately classified; not treated as unexcepted GPL application code"
+
+[[bundled]]
+name = "libquadmath"
+license = "LGPL-2.1-or-later"
+observed_file = "numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0"
+notice_lines = "915-935; complete LGPL terms earlier in same notice"
+policy = "Separate dynamic runtime; not relabeled BSD/MIT. Default no-copyleft redistribution policy blocks this wheel closure pending an explicit dependency/runtime rights decision. Source-derived permission gates independently remain unresolved."

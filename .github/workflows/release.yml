@@ -1,0 +1,118 @@
+name: Protected release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rights-and-deployment:
+    if: github.repository == 'psnegi/3dshearlet' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    environment: release-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require release tag on trusted branch history
+        shell: bash
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || git merge-base --is-ancestor HEAD origin/master
+      - name: Block unresolved source-derived permissions
+        run: python tools/release/gate.py rights --commit '${{ github.sha }}'
+      - name: Require actual registry ownership approval and consistent distribution name
+        env:
+          PROJECT: ${{ vars.PYPI_PROJECT_NAME }}
+          APPROVED: ${{ vars.PYPI_OWNERSHIP_APPROVED }}
+        run: |
+          python -c "import os,tomllib; p=os.environ['PROJECT']; assert os.environ['APPROVED']=='true', 'Actual registry ownership/approval is a deployment prerequisite'; assert p in {'shearlet3d','psnegi-shearlet3d'}; assert tomllib.load(open('pyproject.toml','rb'))['project']['name']==p, 'Distribution name must be migrated consistently before release'"
+  cpu:
+    needs: rights-and-deployment
+    uses: ./.github/workflows/ci.yml
+    with:
+      skip_installed: true
+  artifacts:
+    needs: [rights-and-deployment, cpu]
+    uses: ./.github/workflows/wheels.yml
+  numerical-reference:
+    needs: artifacts
+    uses: ./.github/workflows/benchmarks.yml
+  real-gpu:
+    needs: artifacts
+    uses: ./.github/workflows/cuda.yml
+  evidence:
+    needs: [artifacts, numerical-reference, real-gpu]
+    runs-on: ubuntu-24.04
+    environment: release-review
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: platform-*
+          path: release-input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gpu-proof-*
+          path: gpu-proof
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reference-numerical-proof-*
+          path: reference-proof
+      - name: Verify exact matrix, CPU/GPU hashes, numerical contracts and rights again
+        run: python tools/release/publish_gate.py --input release-input --gpu gpu-proof --reference reference-proof --commit '${{ github.sha }}' --output verified
+      - name: Retain final verified bytes without rebuilding
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-publication
+          path: verified/
+          if-no-files-found: error
+  pypi:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/${{ vars.PYPI_PROJECT_NAME }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-publication
+          path: verified
+      - name: Select already-proven wheel bytes only
+        shell: bash
+        run: |
+          mkdir publish-wheels
+          cp verified/*.whl publish-wheels/
+      - name: Publish using protected PyPI trusted publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: publish-wheels/
+  github-release:
+    needs: [evidence, pypi]
+    runs-on: ubuntu-24.04
+    environment: github-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-publication
+          path: verified
+      - name: Attach exact proven artifacts and provenance, never rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create '${{ github.ref_name }}' --verify-tag --title '${{ github.ref_name }}' --notes 'Exact artifacts passed the retained CPU/reference/real-device/license gates. See release-provenance.json and SHA256SUMS; source-derived permissions apply only as recorded in the ledger.' verified/*

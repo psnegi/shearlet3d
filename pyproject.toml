@@ -1,0 +1,61 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "shearlet3d"
+version = "0.1.0"
+description = "Native multidimensional pyramids and directional 3D shearlets for scientific volumes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY_NOTICES.md", "licensing/notices/*"]
+dependencies = ["numpy>=1.23.5"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Rust",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+visual = ["matplotlib>=3.7"]
+# NVIDIA runtime components have separate proprietary terms. This pins the intended
+# CUDA 12.9 closure, not a claim that any untested artifact/device is supported.
+cuda12 = [
+  "nvidia-cuda-runtime-cu12==12.9.79; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+  "nvidia-cuda-nvrtc-cu12==12.9.86; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+  "nvidia-cufft-cu12==11.4.1.4; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+  "nvidia-nvjitlink-cu12==12.9.86; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+]
+dev = ["maturin>=1.9,<2", "pytest>=8", "scipy>=1.10", "PyWavelets>=1.4", "nbformat>=5.9", "nbclient>=0.9", "ipykernel>=6", "packaging>=24"]
+
+[project.scripts]
+shearlet3d = "shearlet3d._cli:main"
+
+[project.urls]
+Repository = "https://github.com/psnegi/3dshearlet"
+
+[tool.maturin]
+manifest-path = "crates/shearlet3d-python/Cargo.toml"
+python-source = "python"
+module-name = "shearlet3d._native"
+features = ["extension-module"]
+include = [
+  { path = "LICENSE-MIT", format = ["sdist", "wheel"] },
+  { path = "LICENSE-APACHE", format = ["sdist", "wheel"] },
+  { path = "THIRD_PARTY_NOTICES.md", format = ["sdist", "wheel"] },
+  { path = "licensing/provenance.toml", format = ["sdist", "wheel"] },
+  { path = "licensing/notices/**/*", format = ["sdist", "wheel"] },
+  { path = "licensing/generated/**/*", format = ["sdist", "wheel"] },
+  { path = "Cargo.lock", format = "sdist" },
+]
+exclude = [
+  ".reference/**", "Data/**", "DenoiseDemo/**", "Util/**", "3DShearTrans/**",
+  "3DBP/**", "CONVNFFT_Folder/**", "**/*.mat", "**/*.m", "**/*.mexa64",
+  "**/*.oct", "**/*.o", "results/**", "assets/**", "benchmarks/**",
+  "tools/reference/**", "3D_SHEARLET_PLAN.md", "tests/**", ".github/**",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra"

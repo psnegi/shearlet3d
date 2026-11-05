@@ -1,0 +1,23 @@
+{
+  "crop": "fixed central half on each spatial axis",
+  "display_range": [
+    0.0,
+    255.0
+  ],
+  "frame_count": 48,
+  "frame_rate": 30.0,
+  "frame_rate_origin": "documented 30 FPS fallback",
+  "gif_frame_count": 48,
+  "label": "SIGMA=30 SEED=0 float64 cpu",
+  "metrics_source": "raw floating arrays before display clipping or rounding",
+  "representative_frames_one_based": [
+    1,
+    24,
+    25,
+    48
+  ],
+  "residual_range": [
+    -135.23881409429933,
+    135.23881409429933
+  ]
+}

@@ -1,0 +1,115 @@
+name: Installed platform artifacts
+on:
+  workflow_call:
+    inputs:
+      quick:
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      quick:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ${{ fromJSON(inputs.quick && '["3.12"]' || '["3.10","3.11","3.12","3.13","3.14"]') }}
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            image: quay.io/pypa/manylinux_2_28_x86_64
+            cuda: '--cuda'
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            image: quay.io/pypa/manylinux_2_28_aarch64
+            cuda: ''
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install build tools inside advertised glibc floor
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          py="$(echo '${{ matrix.python }}' | tr -d '.')"
+          echo "/opt/python/cp${py}-cp${py}/bin" >> "$GITHUB_PATH"
+      - name: Build and test exact wheel/native bytes in manylinux 2.28
+        shell: bash
+        run: |
+          python -m pip install maturin tomli packaging
+          native=''
+          if [ '${{ matrix.python }}' = '3.12' ]; then native='--native'; fi
+          python tools/release/build_cpu.py --target '${{ matrix.target }}' ${{ matrix.cuda }} $native
+      - name: Retain final bytes, exact inventory, and CPU proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-${{ matrix.target }}-py${{ matrix.python }}
+          path: |
+            dist/final/
+            dist/reports/
+            dist/SHA256SUMS
+            dist/wheel-legal/
+            dist/native-legal-cpu/
+            dist/native-legal-cuda/
+          if-no-files-found: error
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ${{ fromJSON(inputs.quick && '["3.12"]' || '["3.10","3.11","3.12","3.13","3.14"]') }}
+        platform: [windows, mac-intel, mac-arm]
+        include:
+          - platform: windows
+            runner: windows-2022
+            target: x86_64-pc-windows-msvc
+            cuda: '--cuda'
+          - platform: mac-intel
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+            cuda: ''
+          - platform: mac-arm
+            runner: macos-15
+            target: aarch64-apple-darwin
+            cuda: ''
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build exact installed wheel/native artifacts without NVIDIA runtime
+        shell: bash
+        run: |
+          python -m pip install maturin tomli packaging
+          native=''
+          if [ '${{ matrix.python }}' = '3.12' ]; then native='--native'; fi
+          python tools/release/build_cpu.py --target '${{ matrix.target }}' ${{ matrix.cuda }} $native
+      - name: Retain final bytes, exact inventory, and CPU proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-${{ matrix.target }}-py${{ matrix.python }}
+          path: |
+            dist/final/
+            dist/reports/
+            dist/SHA256SUMS
+            dist/wheel-legal/
+            dist/native-legal-cpu/
+            dist/native-legal-cuda/
+          if-no-files-found: error

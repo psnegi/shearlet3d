@@ -1,0 +1,18 @@
+.reference/
+.venv/
+target/
+dist/
+results/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Keep planning, pinned references, source data, and private run evidence local.
+/3D_SHEARLET_PLAN.md
+/spec/
+/specs/
+/Data/
+/DenoiseDemo/
+/upstream/

@@ -1,0 +1,40 @@
+name: Contribution or known scientific use
+description: Report reproducible use, a scientific link, or an authorized contribution.
+title: "[Use/contribution] "
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Scientific use or proposed contribution
+      description: Explain what was used or changed without implying author endorsement.
+    validations:
+      required: true
+  - type: input
+    id: primary
+    attributes:
+      label: Primary publication or software link
+      description: DOI, primary paper, repository or reproducible archive; distinguish code adaptation from method citation.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction configuration
+      description: Exact commit/version, OS/CPU/GPU/driver, shape, dtype, axis order, backend, directions, filter sizes/kind, pyramid mode, threads, sigma/intensity scale, calibration origin, seeds and command.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and observed output
+      description: Include raw numerical/timing records and expectations. Do not upload permission-required data/reference fixtures or medical/private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights boundary
+      options:
+        - label: I have rights to submit all included material; no third-party/source-derived/data permission is implied by citation.
+          required: true
+        - label: For code contributions, I authorize my owned new contribution under MIT OR Apache-2.0, identify third-party material, and have not copied GPL ShearCuda/GPUmat code.

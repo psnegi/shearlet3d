@@ -1,0 +1,163 @@
+name: Private final-artifact reference measurements
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      artifact_run_id:
+        description: Trusted successful artifact/release run for this exact commit
+        required: true
+        type: string
+      synthetic_only:
+        description: Synthetic-only diagnostic (cannot satisfy publication)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  numerical-reference:
+    if: >-
+      github.repository == 'psnegi/3dshearlet' &&
+      github.event_name != 'pull_request' && github.event_name != 'pull_request_target' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        target: [x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, x86_64-pc-windows-msvc, x86_64-apple-darwin, aarch64-apple-darwin]
+        include:
+          - target: x86_64-unknown-linux-gnu
+            labels: '["self-hosted","linux","x64","reference","cuda"]'
+          - target: aarch64-unknown-linux-gnu
+            labels: '["self-hosted","linux","ARM64","reference"]'
+          - target: x86_64-pc-windows-msvc
+            labels: '["self-hosted","windows","x64","reference","cuda"]'
+          - target: x86_64-apple-darwin
+            labels: '["self-hosted","macOS","x64","reference"]'
+          - target: aarch64-apple-darwin
+            labels: '["self-hosted","macOS","ARM64","reference"]'
+    runs-on: ${{ fromJSON(matrix.labels) }}
+    environment: private-reference
+    env:
+      REFERENCE_ROOT: ${{ vars.REFERENCE_ROOT }}
+      DATASETS_ROOT: ${{ vars.DATASETS_ROOT }}
+      OCTAVE: ${{ vars.OCTAVE_EXECUTABLE }}
+      WORK_DIR: .reference/artifact-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.target }}-${{ matrix.python }}
+      RESULT_DIR: results/artifact-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.target }}-${{ matrix.python }}
+      RELEASE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reject unrelated or untrusted artifact runs
+        if: inputs.artifact_run_id != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: Number('${{ inputs.artifact_run_id }}')});
+            const repo = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.head_sha !== context.sha || run.repository.full_name !== repo || run.head_repository.full_name !== repo ||
+                !['push','workflow_dispatch','schedule'].includes(run.event) || run.conclusion !== 'success' ||
+                !['.github/workflows/wheels.yml','.github/workflows/release.yml'].includes(run.path)) {
+              throw new Error('Artifact run is not successful trusted same-repository release bytes for this commit');
+            }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: platform-${{ matrix.target }}-py${{ matrix.python }}
+          path: release-input
+          run-id: ${{ inputs.artifact_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Require supplied private reference and isolate installed runtime
+        shell: bash
+        run: |
+          test -n "$REFERENCE_ROOT" && test -d "$REFERENCE_ROOT"
+          test -n "$OCTAVE" && test -x "$OCTAVE"
+          test ! -e "$WORK_DIR" && test ! -e "$RESULT_DIR"
+          python -m venv "$WORK_DIR/venv"
+          if [ '${{ runner.os }}' = 'Windows' ]; then
+            echo "$GITHUB_WORKSPACE/$WORK_DIR/venv/Scripts" >> "$GITHUB_PATH"
+          else
+            echo "$GITHUB_WORKSPACE/$WORK_DIR/venv/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Install only finalized wheel and its hash-locked runtime closure
+        shell: bash
+        run: |
+          python -m pip install tomli
+          python - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'tools/release')
+          from gate import inventory, members
+          root=pathlib.Path('release-input')
+          wheels=list(root.rglob('*.whl'))
+          if len(wheels)!=1: raise ValueError('One exact platform/interpreter wheel is required')
+          wheel=wheels[0].resolve()
+          actual=inventory(wheel,os.environ['RELEASE_COMMIT'])
+          records=list(root.rglob(wheel.name+'.inventory.json'))
+          if len(records)!=1 or json.loads(records[0].read_text())!=actual: raise ValueError('Final wheel inventory mismatch')
+          payload=members(wheel)
+          closure=json.loads(next(data for name,data in payload.items() if name.endswith('/dependency-closure.json')))
+          requirements=pathlib.Path(os.environ['WORK_DIR'])/'runtime.txt'
+          extra='[cuda12]' if actual['cuda'] else ''
+          project=next(p for p in closure['packages'] if p['ecosystem']=='project-wheel')
+          requirements.write_text(f'{project["name"]}{extra} @ {wheel.as_uri()} --hash=sha256:{actual["sha256"]}\n'+''.join(
+              f'{p["name"]}=={p["version"]} --hash=sha256:{p["checksum"]}\n' for p in closure['packages'] if p['ecosystem']=='pypi'))
+          subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--require-hashes','-r',str(requirements)],check=True)
+          constraints=pathlib.Path(os.environ['WORK_DIR'])/'runtime-constraints.txt'
+          constraints.write_text(''.join(f'{p["name"]}=={p["version"]}\n' for p in closure['packages'] if p['ecosystem']=='pypi'))
+          subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:','--constraint',str(constraints),'scipy','matplotlib'],check=True)
+          PY
+      - name: Execute each final installed wheel and extracted archive, CPU plus actual CUDA
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'tools/release')
+          from gate import inventory, members
+          root=pathlib.Path('release-input')
+          result=pathlib.Path(os.environ['RESULT_DIR']).resolve()
+          artifacts=list(root.rglob('*.whl'))+list(root.rglob('*.tar.gz'))+list(root.rglob('*.zip'))
+          for artifact in artifacts:
+              actual=inventory(artifact,os.environ['RELEASE_COMMIT'])
+              records=list(root.rglob(artifact.name+'.inventory.json'))
+              if len(records)!=1 or json.loads(records[0].read_text())!=actual: raise ValueError('Final artifact inventory mismatch')
+              command=[sys.executable,'benchmarks/run.py','--reference',os.environ['REFERENCE_ROOT'],
+                       '--datasets-root',os.environ['DATASETS_ROOT'],'--output',str(result/artifact.name),
+                       '--octave',os.environ['OCTAVE'],'--release-artifact',str(artifact.resolve()),
+                       '--release-inventory',str(records[0].resolve()),'--release-commit',os.environ['RELEASE_COMMIT'],
+                       '--backend','cpu','--dtype','f64','--dtype','f32']
+              if actual['cuda']: command+=['--backend','cuda:0']
+              if artifact.suffix=='.whl': command+=['--installed-wheel']
+              else:
+                  installed=pathlib.Path(os.environ['WORK_DIR'])/artifact.name
+                  for name,data in members(artifact).items():
+                      target=installed/name
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      target.write_bytes(data)
+                  binaries=list((installed/'bin').glob('shearlet3d*'))
+                  if len(binaries)!=1: raise ValueError('One extracted native executable required')
+                  binaries[0].chmod(0o755)
+                  command+=['--native-cli',str(binaries[0].resolve())]
+              if '${{ inputs.synthetic_only }}'=='true': command+=['--synthetic-only']
+              subprocess.run(command,check=True)
+          PY
+      - name: Retain reports and cleared synthetic imagery only, including failed evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-numerical-proof-${{ matrix.target }}-py${{ matrix.python }}
+          path: |
+            ${{ env.RESULT_DIR }}/*/summary.json
+            ${{ env.RESULT_DIR }}/*/cases.csv
+            ${{ env.RESULT_DIR }}/*/means.csv
+            ${{ env.RESULT_DIR }}/*/index.html
+            ${{ env.RESULT_DIR }}/*/environment.json
+            ${{ env.RESULT_DIR }}/*/cases/**/*.json
+            ${{ env.RESULT_DIR }}/*/cases/**/*.csv
+            ${{ env.RESULT_DIR }}/*/cases/**/*.npz
+            ${{ env.RESULT_DIR }}/*/public/
+          if-no-files-found: error
+          include-hidden-files: true

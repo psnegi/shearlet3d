@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Source-byte identities only: these are NOT redistribution grants.
+format_version = 1
+layout = ["row", "column", "frame"]
+peak = 255.0
+reference_commit = "b5111438446454a9b95770c6f0da410965628409"
+
+[[datasets]]
+name = "coastguard"
+file = "coastguard_sequence.mat"
+key = "X"
+bytes = 6633007
+sha256 = "10818c072f84db6db26863795b548d0ed6b07fdc6b9f98a574174c5d9b8e461d"
+shape = [192, 192, 192]
+dtype = "uint8"
+range = [0, 255]
+rights = "permission-required"
+image_publication = false
+
+[[datasets]]
+name = "mobile2"
+file = "mobile2_sequence.mat"
+key = "X"
+bytes = 5724096
+sha256 = "951f6f1631f570fa081bf1ace20ea766f99eb8a91cd1c7806901750da6adb12e"
+shape = [192, 192, 192]
+dtype = "uint8"
+range = [5, 253]
+rights = "permission-required"
+image_publication = false
+
+[[datasets]]
+name = "tempete"
+file = "tempete.mat"
+key = "X"
+bytes = 6198855
+sha256 = "0a2f58fc4de2b54cd6d00b3f34d44efa05ff59c34b7844b45fb31141c1e8952e"
+shape = [192, 192, 192]
+dtype = "uint8"
+range = [0, 255]
+rights = "permission-required"
+image_publication = false
+additional_variable = "map:256x3:double; never select as the volume"
+
+[calibration_cache]
+file = "DenoiseDemo/nsstScalarsData3886644.mat"
+bytes = 2961
+sha256 = "8ad86f8e79618bc102df138f0217eac318210c9491fc20e86278724e9b8aa312"
+variable = "nsstScalars"
+lowpass_gain = 0.6516252993508739
+grid_sizes = [8, 6, 4]
+provenance = "unknown historical shape, filter, precision, and RNG seed"
+rights = "permission-required"
+
+[synthetic]
+name = "synthetic-motion"
+shape = [48, 96, 48]
+source = "original analytic moving-disc and sinusoid generator in tools/reference/export_reference.m"
+rights = "MIT OR Apache-2.0"
+image_publication = true
+peak = 255.0

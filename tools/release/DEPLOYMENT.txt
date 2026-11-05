@@ -1,0 +1,201 @@
+Release operations and evidence contract
+========================================
+
+No release, upload, registry registration, data download, hardware validation, or
+clean-room certification is asserted by these tools. Source-derived permissions
+remain unresolved; NumPy's observed wheel bundles LGPL libquadmath; registry
+ownership and trusted GPU/reference runners are not provisioned. None of these
+is waived by a successful source-checkout test, a commit string, or this file.
+
+Rights evidence (no self-referential release hash)
+-------------------------------------------------
+Every shipped permission-required component is checked by closure.py, package.py
+and gate.py inventory/check, whether or not its release_gate field is present.
+Publication additionally requires publication_status="cleared". Unshipped data
+and historical source assets remain forbidden archive payloads even if licensed.
+
+For each source-derived shipped component, clearance must be written-permission
+or documented-rights-review. Its clearance_record must contain:
+  document: existing nonempty file below licensing/; its actual bytes are shipped
+  sha256: SHA-256 of that permission/review document
+  reviewer: nonempty identified reviewer/rightsholder; date: ISO YYYY-MM-DD
+  component_revision: exact component.revision from the provenance ledger
+  source_revision: immutable full Git SHA of an already-existing reviewed source
+  paths: exact implementation_paths (or paths when no implementation_paths exist)
+  source_files: map of every actual matched source path to its SHA-256 bytes
+  permissions: table with all five boolean values true:
+    modification, redistribution, embedding, commercial_use,
+    relicense_mit_or_apache_2_0
+
+The reviewed source revision must be an ancestor of the release revision. Its
+complete matched source-file map must equal the recorded map, the release's
+source-file map, and current working source bytes. Thus a permission document and
+ledger may be committed AFTER the reviewed implementation snapshot; no record
+needs to predict the hash of the commit containing itself. Altered implementations
+need new review evidence. Upstream component identity and the hashed permission
+document remain bound to the ledger. Booleans record reviewed grants, not an
+automatic legal interpretation; never clear third-party/coauthor rights merely
+from requester approval or keyword-containing text. Fetch complete Git history
+when invoking these gates; missing source objects/ancestry fail closed.
+
+Protected infrastructure
+------------------------
+Configure protected release-review, trusted-gpu, private-reference, pypi and
+github-release environments, trusted branches/tags and owner approvals. GPU jobs
+must never execute fork, pull_request or pull_request_target code. Release tags
+must be on trusted branch history. Manual artifact-consuming workflows accept
+only successful same-repository artifact/release workflow runs at the exact
+current SHA, from trusted non-PR events; source builds are not substitutes.
+
+Real GPU proof requires isolated Linux and Windows x64 self-hosted runners
+labeled cuda. Full numerical proof additionally needs locally supplied Octave,
+private reference/calibration and original datasets on trusted native reference
+runners for all five targets. Labels are linux,x64,reference,cuda;
+linux,ARM64,reference; windows,x64,reference,cuda; macOS,x64,reference;
+macOS,ARM64,reference, each with self-hosted. Configure REFERENCE_ROOT,
+DATASETS_ROOT and OCTAVE_EXECUTABLE for private-reference. Missing hardware,
+reference access or Windows validation is a publication blocker, not a skipped
+pass. Prefer ephemeral machines and checkout without persistent credentials.
+
+Configure PYPI_PROJECT_NAME only after actual registry ownership/availability and
+approval, then PYPI_OWNERSHIP_APPROVED=true. Historic 404 responses reserve
+nothing. The name must match pyproject.toml; if shearlet3d is unavailable, migrate
+the distribution consistently to psnegi-shearlet3d while retaining import/CLI
+shearlet3d. Configure protected PyPI trusted publishing for release.yml. OIDC
+id-token permission exists only in the publication job, not build/validation jobs.
+
+Immutable artifact matrix and pipeline
+--------------------------------------
+1. Build on native targets; Linux uses manylinux_2_28. Required output: 25 wheels
+   (CPython3.10--3.14 on Linux x64/arm64, Windows x64, macOS x64/arm64), five CPU
+   native archives, and ADDITIONAL Linux/Windows x64 CUDA native archives.
+   Linux/Windows x64 wheels are CUDA-capable but must also pass NVIDIA-free CPU
+   import/demo. build_cpu.py --native always packages a CPU archive; --cuda adds
+   a separate CUDA archive. Native variants use different Cargo target dirs and
+   filenames. Only Python3.12 jobs publish native archives; other wheel jobs
+   package/extract a private CPU support archive for their consumer smoke.
+   Output directories and finalized archives must be new; no proven byte is
+   overwritten. Never turn a CPU archive into a CUDA archive after proof.
+2. closure.py inventories actual locked Cargo target/features and exact resolved
+   binary-only runtime wheels. Project wheels are inspected too. Every bundled
+   native library/member, including repair-tool .libs directories and renamed
+   ELF/PE/Mach-O binaries, must have an actual matching reviewed bundled notice,
+   license expression and member SHA-256. There is no unconditional .libs waiver.
+   Malformed bundled-license declarations fail closed. Full notices and SPDX
+   bytes are hashed into dependency-closure.json. NVIDIA SDK binaries are never
+   bundled or permissively sublicensed; their runtime wheels remain external.
+3. package.py embeds exact legal/closure evidence and updates wheel RECORD once.
+   It retains bundled notices referenced by the project-wheel closure. gate.py
+   inventory checks exact member roots, RECORD, forbidden private/source/media
+   bytes, shipped rights, canonical notice contents, closure and bundled hashes.
+4. Install the FINAL wheel into a clean environment and extract the FINAL CPU
+   archive, not target/release binaries. smoke.py v2 emits checks only from real
+   asserted scenarios. Required consumer paths include both dtypes, odd and full
+   demos, retained coefficients/arithmetic, unknown-sigma estimation, real,
+   complex, separable and constrained-memory convolution, unavailable-device
+   errors, API and both CLIs. CPU smoke has no installed NVIDIA distribution.
+   CUDA-native archives separately execute CPU smoke; their hashes are never
+   attached to assertions executed only by a different native executable.
+5. Trusted GPU jobs download those same final bytes and original inventories.
+   Fresh venvs resolve the exact wheel[cuda12] plus every approved runtime hash
+   with --require-hashes; pip's actual resolution report is retained. The v2
+   report binds commit, artifact SHA-256, real device/driver, actual commands,
+   passed scenarios, pinned NVIDIA versions and loaded library paths. CUDA
+   adds normalized bands, gains, thresholds, matched PSNR, actual wheel discovery
+   and missing-runtime failure from a separate NVIDIA-free environment. Native
+   CUDA archives may be reused with identical bytes across Python proof jobs.
+6. benchmarks.yml downloads the finalized artifact for each target/interpreter;
+   it NEVER compiles another numerical engine, wheel or filter-export example.
+   Wheel cases execute the installed isolated python -I -m shearlet3d CLI;
+   archive cases execute the extracted executable. It verifies all installed
+   wheel payload hashes (except pip-regenerated RECORD), or the archive's native
+   member hash, against exact final bytes before running benchmarks/run.py.
+7. Numerical schema v2 has one summary per artifact. environment.release_artifact
+   binds artifact name/SHA-256, release commit, target, CUDA capability, entry
+   kind and executed member hashes. Every case repeats this identity; summary
+   rows seal their full cases/...json records with relative paths and SHA-256.
+   Generic commit-only summaries and old comparison.json files are insufficient.
+   Unbound private runs explicitly report release_evidence_status=
+   "release-ineligible-private-measurement"; bound runs report
+   "artifact-bound-pending-publication-gates". Neither approves publication.
+   For EACH artifact/backend/dtype require both repository-cached/recalibrated
+   protocols x all three verified full 192x192x192 datasets x sigmas30/40/50 x
+   seeds0/1/2: 54 cases per dtype, 108 CPU cases per artifact, plus another108
+   cuda:0 cases for EVERY CUDA artifact. Synthetic-motion cases are additional,
+   never replacements for private full volumes. Original shape, dataset bytes,
+   real native-reported backend/dtype, shared tensors and output hashes are
+   checked. Every case must assert <=0.05dB matched PSNR loss, prethreshold bands,
+   calibration gains, thresholds, pyramid intermediates and filtered noise-free
+   reconstruction, with f32/f64-specific comparison tolerances. Absent CUDA
+   rows cannot approve a CUDA artifact. Uploaded cases contain numeric metrics,
+   not original arrays; private source images/arrays are never uploaded.
+   Performance evidence is separate: numerical passed does not imply measured
+   compute-only timing, memory peaks or speedup. Inspect performance_evidence
+   and unavailable reasons; do not make comparative claims from missing data.
+8. publish_gate.py requires all32 exact final artifacts, 25 wheel/CPU reports
+   plus two CUDA-native CPU reports, nonempty real-GPU evidence for every CUDA
+   byte, and a complete per-artifact numerical v2 proof. It rechecks rights and
+   inventories and only COPIES unchanged bytes to a new verified directory.
+   Protected PyPI/GitHub publication consumes those bytes without rebuilding.
+   Keep SPDX/notices/inventories, smoke/GPU/numerical reports,
+   release-provenance.json and SHA256SUMS with the release.
+
+Dependency policy and blocked evidence
+-------------------------------------
+Unknown, research-only, noncommercial and unexcepted copyleft terms are blocked.
+A precise GPL runtime expression WITH GCC-exception-3.1 requires its complete
+exception text; this does not approve GPL applications. Apache-2.0 WITH
+LLVM-exception requires both complete LLVM exception paragraphs. A bundled LGPL
+libquadmath is a separate unresolved decision, never relabeled BSD from NumPy's
+top-level classifier. Observed developer runtime facts are retained in
+licensing/runtime-evidence.toml; actual closure is target/interpreter-specific.
+
+License-stage failure exits nonzero and writes license-status.json, a blocked
+dependency-closure.json and BLOCKED_DEPENDENCY_NOTICES.txt, including acquired
+notices and observed wheel hashes/metadata. A stale approved closure is replaced.
+Platform workflows retain these reports even when the build gate fails.
+package.py/gate.py reject policy_status other than approved; dependency approval
+never clears separate source/publication rights. Do not waive unresolved rights
+or change a restricted dependency label simply to make the workflow green.
+
+licensing/format-normalizations.toml permits only explicitly reviewed historical
+Cargo MIT/Apache-2.0 spellings for exact versions and both full notice hashes.
+It normalizes syntax to MIT OR Apache-2.0, preserves raw spelling and all extra
+notices (including minimal-lexical compact's BSD terms), and waives no license.
+
+Private numerical execution is not redistribution
+------------------------------------------------
+benchmarks/run.py keeps --release-artifact/--release-inventory/--release-commit
+optional for local private work. Without artifact flags it NEVER calls release
+rights or closure gates, so a frozen --native-cli can measure all original full
+cases while publication remains blocked. Its executable SHA-256 and actual
+native reports are retained, but its explicitly release-ineligible summary is
+not accepted by publish_gate.py. Do not waive rights to obtain private metrics.
+Example (both protocols, three datasets/sigmas/seeds, f64/f32 by default):
+  python benchmarks/run.py --native-cli FROZEN_BINARY --reference REFERENCE \
+    --datasets-root DATA --octave OCTAVE --output NEW_PRIVATE --backend cpu
+
+Final integration checks (run by the integration owner, not this worker)
+-----------------------------------------------------------------------
+Syntax:
+  python -m py_compile tools/release/gate.py tools/release/publish_gate.py \
+    tools/release/build_cpu.py tools/release/package.py tools/licenses/closure.py \
+    benchmarks/run.py tools/release/smoke.py tools/release/validate_gpu.py
+Rights (currently EXPECTED nonzero, not release clearance):
+  python tools/release/gate.py rights --commit COMMIT
+Native build runner after actual clearance and dependency decision:
+  python tools/release/build_cpu.py --target TARGET --native [--cuda] --output NEW
+Exact installed-wheel full numerical proof, no rebuild:
+  INSTALLED_PYTHON benchmarks/run.py --installed-wheel --release-artifact WHEEL \
+    --release-inventory INVENTORY --release-commit COMMIT --reference REFERENCE \
+    --datasets-root DATA --octave OCTAVE --output NEW --backend cpu \
+    [--backend cuda:0] --dtype f64 --dtype f32
+Repeat for each native archive with --native-cli EXTRACTED_BINARY instead of
+--installed-wheel, and with --release-artifact ARCHIVE. Never use a CPU-only
+backend list for a CUDA-capable artifact's publication proof.
+Final protected gate after all runners have supplied their exact proof:
+  python tools/release/publish_gate.py --input release-input --gpu gpu-proof \
+    --reference reference-proof --commit COMMIT --output NEW_VERIFIED
+
+This worker ran no builds, tests, linters, formatters, smoke, publication or GPU
+validation. Missing evidence and external blockers remain failures, not passes.

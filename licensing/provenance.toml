@@ -1,0 +1,150 @@
+schema_version = 1
+upstream_revision = "b5111438446454a9b95770c6f0da410965628409"
+license_scope = "MIT OR Apache-2.0 covers only newly owned, authorized contributions; no historical blanket grant"
+clean_room_certified = false
+publication_status = "blocked"
+
+# A clearing record must identify the exact reviewed paths/revision, rightsholder
+# or reviewer, review date, and an existing permission/review document with SHA-256.
+# permission must cover modification, redistribution, embedding, commercial use,
+# and intended license. Merely changing status is insufficient for release.
+[[components]]
+id = "new-native-code"
+authors = ["Authors of newly contributed Rust/Python/CUDA code"]
+source = "https://github.com/psnegi/3dshearlet"
+revision = "new contributions; release commit recorded in artifact inventory"
+paths = ["crates/**", "python/**", "tools/**", ".github/**"]
+license = "MIT OR Apache-2.0"
+license_documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+use = "new-authorship; source-derived subcomponents subject to separate entries"
+redistribution = "authorized-new-contributions-only"
+shipped = true
+release_gate = false
+
+[[components]]
+id = "negi-labate-rasterization"
+authors = ["Pooran Singh Negi", "Demetrio Labate", "other original contributors, if any"]
+source = "https://github.com/psnegi/3dshearlet"
+revision = "b5111438446454a9b95770c6f0da410965628409"
+paths = ["3DShearTrans/**", "DenoiseDemo/*.m", "Util/*.m"]
+implementation_paths = ["crates/shearlet3d-core/src/geometry.rs", "crates/shearlet3d-core/src/filters.rs"]
+license = "NOASSERTION"
+license_documents = []
+use = "source-derived exact coordinate/rasterization/overwrite semantics in new implementation"
+redistribution = "permission-required"
+shipped = true
+release_gate = true
+clearance = "unresolved"
+requester_authorization = "Only code actually owned by requester is covered; no coauthor/third-party grant inferred"
+
+[[components]]
+id = "surfbox-pyramid"
+authors = ["Yue M. Lu", "Minh N. Do", "SurfBox contributors"]
+source = "https://www.mathworks.com/matlabcentral/fileexchange/14485-surfacelet-toolbox"
+revision = "repository 3DBP subset at pinned upstream revision"
+paths = ["3DBP/**"]
+implementation_paths = ["crates/shearlet3d-core/src/pyramid.rs"]
+license = "NOASSERTION"
+license_documents = []
+use = "independently written scientific equations; not a certified clean-room process"
+redistribution = "permission-required"
+shipped = true
+release_gate = true
+clearance = "unresolved"
+evidence = "Official distribution states No License; historical files not redistributed"
+
+[[components]]
+id = "lim-meyer-window"
+authors = ["Wang-Q Lim"]
+source = "https://github.com/psnegi/3dshearlet/blob/b5111438446454a9b95770c6f0da410965628409/3DShearTrans/meyer_wind.m"
+revision = "b5111438446454a9b95770c6f0da410965628409"
+paths = ["3DShearTrans/meyer_wind.m"]
+implementation_paths = []
+license = "NOASSERTION"
+license_documents = []
+use = "historical scalar helper is absent from the native engine and is not the weighted-mask parity oracle"
+redistribution = "permission-required"
+shipped = false
+release_gate = false
+clearance = "unresolved"
+
+[[components]]
+id = "convnfft"
+authors = ["Bruno Luong"]
+source = "https://addons.mathworks.com/downloads/e5/e564ead7-4a80-11e4-9553-005056977bd0/1.7.0/license.txt"
+revision = "CONVNFFT 1.7.0"
+paths = ["CONVNFFT_Folder/**"]
+implementation_paths = ["crates/shearlet3d-core/src/convolution.rs"]
+license = "BSD-3-Clause"
+license_documents = ["licensing/notices/CONVNFFT-1.7.0-LICENSE.txt"]
+use = "FFT convolution semantics; retain full license wherever translated material is used"
+redistribution = "permitted-with-notice"
+shipped = true
+release_gate = false
+
+[[components]]
+id = "pywavelets"
+authors = ["Filip Wasilewski", "The PyWavelets Developers"]
+source = "https://github.com/PyWavelets/pywt/blob/v1.8.0/LICENSE"
+revision = "v1.8.0 license notice; actual wheel version recorded by closure generator if used"
+paths = []
+license = "MIT"
+license_documents = ["licensing/notices/PyWavelets-LICENSE.txt"]
+use = "attribution for median-based noise estimator conventions; no mandatory runtime dependency inferred"
+redistribution = "permitted-with-notice"
+shipped = true
+release_gate = false
+
+[[components]]
+id = "bundled-mat-assets"
+authors = ["Dataset and calibration rightsholders not established"]
+source = "https://github.com/psnegi/3dshearlet"
+revision = "b5111438446454a9b95770c6f0da410965628409"
+paths = ["Data/coastguard_sequence.mat", "Data/mobile2_sequence.mat", "Data/tempete.mat", "DenoiseDemo/nsstScalarsData3886644.mat"]
+license = "NOASSERTION"
+license_documents = []
+use = "private locally supplied validation only; calibration is not a video"
+redistribution = "permission-required"
+shipped = false
+release_gate = true
+clearance = "unresolved"
+sha256 = ["10818c072f84db6db26863795b548d0ed6b07fdc6b9f98a574174c5d9b8e461d", "951f6f1631f570fa081bf1ace20ea766f99eb8a91cd1c7806901750da6adb12e", "0a2f58fc4de2b54cd6d00b3f34d44efa05ff59c34b7844b45fb31141c1e8952e", "8ad86f8e79618bc102df138f0217eac318210c9491fc20e86278724e9b8aa312"]
+
+[[components]]
+id = "shearcuda-gpumat"
+authors = ["Xavier Gibert and ShearCuda/GPUmat contributors"]
+source = "https://github.com/xavigibert/ShearCuda"
+revision = "prior art only; no code incorporated"
+paths = []
+license = "GPL; version not asserted here because no distribution is made"
+license_documents = []
+use = "paper/scientific attribution only; code must not enter permissive port"
+redistribution = "not-redistributed"
+shipped = false
+release_gate = false
+
+[[components]]
+id = "nvidia-runtime"
+authors = ["NVIDIA Corporation"]
+source = "https://docs.nvidia.com/cuda/eula/index.html"
+revision = "exact optional wheel versions and licenses recorded by artifact closure"
+paths = []
+license = "LicenseRef-NVIDIA-Proprietary"
+license_documents = []
+use = "optional external cuFFT/NVRTC/nvJitLink/cudart/driver; wrappers and original kernels only are distributed by project"
+redistribution = "external-vendor-terms; no SDK binaries bundled or sublicense implied"
+shipped = false
+release_gate = false
+
+[[components]]
+id = "external-validation-media-tools"
+authors = ["GNU Octave and FFmpeg contributors"]
+source = "https://octave.org; https://ffmpeg.org/legal.html"
+revision = "external installation only"
+paths = []
+license = "External GPL/LGPL configuration-dependent terms"
+license_documents = []
+use = "optional reference validation / external media tooling, not permissively redistributed dependencies"
+redistribution = "not-redistributed"
+shipped = false
+release_gate = false

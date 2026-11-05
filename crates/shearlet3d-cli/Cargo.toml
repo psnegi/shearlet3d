@@ -1,0 +1,39 @@
+[package]
+name = "shearlet3d-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Native volume I/O, scientific workflows, and shared shearlet3d command engine"
+
+[lib]
+name = "shearlet3d_cli"
+
+[[bin]]
+name = "shearlet3d"
+path = "src/main.rs"
+
+[features]
+default = []
+cuda = ["shearlet3d-core/cuda"]
+
+[dependencies]
+shearlet3d-core = { path = "../shearlet3d-core" }
+ndarray.workspace = true
+ndarray-npy.workspace = true
+num-traits.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+matfile.workspace = true
+tiff.workspace = true
+image.workspace = true
+gif = "0.14"
+sha2.workspace = true
+
+[build-dependencies]
+sha2.workspace = true
+
+[dev-dependencies]
+zip = { version = "6", default-features = false, features = ["deflate"] }

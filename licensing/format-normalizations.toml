@@ -1,0 +1,45 @@
+schema_version = 1
+scope = "Historical Cargo metadata syntax only; not source/data rights clearance"
+review_date = "2026-11-02"
+review = "Complete MIT grants/disclaimers inspected; Apache operative sections 1-9 match the complete official Apache-2.0 text after whitespace normalization. Raw declarations and all original notices retained. Exact file hashes constrain each normalization. Unknown spellings/versions fail."
+
+[[cargo]]
+name = "matrixmultiply"
+version = "0.3.11"
+raw = "MIT/Apache-2.0"
+normalized = "MIT OR Apache-2.0"
+mit_sha256 = "792d075c7bad6dac258a44e799eb64cbf465e24d9932d27669be08c5ec957e27"
+apache_sha256 = "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+
+[[cargo]]
+name = "minimal-lexical"
+version = "0.2.1"
+raw = "MIT/Apache-2.0"
+normalized = "MIT OR Apache-2.0"
+mit_sha256 = "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+apache_sha256 = "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+additional_notice = "LICENSE.md retains Go Authors BSD-3-Clause terms for bellerophon.rs when compact feature is enabled."
+
+[[cargo]]
+name = "quick-error"
+version = "2.0.1"
+raw = "MIT/Apache-2.0"
+normalized = "MIT OR Apache-2.0"
+mit_sha256 = "058f01fe181608d027fcde7e528fc03ea3cf90f30903c407644b0a9bbc54f500"
+apache_sha256 = "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+
+[[cargo]]
+name = "rawpointer"
+version = "0.2.1"
+raw = "MIT/Apache-2.0"
+normalized = "MIT OR Apache-2.0"
+mit_sha256 = "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+apache_sha256 = "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+
+[[cargo]]
+name = "version_check"
+version = "0.9.5"
+raw = "MIT/Apache-2.0"
+normalized = "MIT OR Apache-2.0"
+mit_sha256 = "b7e650f3fce5c53249d1cdc608b54df156a97edd636cf9d23498d0cfe7aec63e"
+apache_sha256 = "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"

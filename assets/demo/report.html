@@ -1,0 +1,1985 @@
+<!doctype html><meta charset="utf-8"><title>Shearlet3D scientific report</title><style>body{font:16px sans-serif;max-width:1200px;margin:auto;background:#fafafa}img{max-width:100%}pre{white-space:pre-wrap}</style><h1>Shearlet3D scientific report</h1><p>SIGMA=30 SEED=0 float64 cpu</p><p>All 48 frames retained. Array order is [row,column,frame]: rows increase downward and columns rightward. PNG spatial ranges are zero-based; frame labels are one-based. Metrics use raw floating samples. Display range [0,255]. Residuals share one signed scale [-135.2388,135.2388]. Only displayed pixels are clipped/rounded; raw observations and reconstructions are not modified by reporting.</p><img src="comparison.gif" alt="Clean, noisy, denoised comparison for every frame"><h2>Frame 1</h2><img src="frame-0001.png" alt="Full-frame comparison"><img src="crop-0001.png" alt="Fixed central-half crop"><h2>Frame 24</h2><img src="frame-0024.png" alt="Full-frame comparison"><img src="crop-0024.png" alt="Fixed central-half crop"><h2>Frame 25</h2><img src="frame-0025.png" alt="Full-frame comparison"><img src="crop-0025.png" alt="Fixed central-half crop"><h2>Frame 48</h2><img src="frame-0048.png" alt="Full-frame comparison"><img src="crop-0048.png" alt="Fixed central-half crop"><h2>Raw-sample metrics and provenance</h2><pre>{
+  &quot;calibration&quot;: {
+    &quot;noise_hash&quot;: &quot;e38307289c542a54f5a38ce409855a4dcdb6583e68854ef947c02e3dc8f2d920&quot;,
+    &quot;origin&quot;: &quot;rand_chacha-0.9/ChaCha8;rand_distr-0.5/StandardNormal;f64-cast;linear-C;centered-mad-0.6745/terminal-padding/v1;shearlet3d-0.1.0;finite-cartesian/v1;pyramid/v1;linear-r2c/v1;rustfft6.4.1;realfft3.5.1;cudarc0.19.10;dtype=float64;backend=cpu;math=precise&quot;,
+    &quot;seed&quot;: 0,
+    &quot;stream&quot;: 1
+  },
+  &quot;denoised&quot;: {
+    &quot;aggregation&quot;: &quot;one MSE over all voxels; not the mean of frame PSNR&quot;,
+    &quot;data_range&quot;: 255.0,
+    &quot;per_frame&quot;: [
+      {
+        &quot;frame&quot;: 1,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 1121.628829981897,
+          &quot;mse&quot;: 136.5072951656423,
+          &quot;psnr&quot;: 26.77924499487301,
+          &quot;rmse&quot;: 11.683633645644761,
+          &quot;snr_db&quot;: 15.574045105690399,
+          &quot;snr_linear&quot;: 36.091464964092395,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 2,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 761.7563208489586,
+          &quot;mse&quot;: 62.96361679181224,
+          &quot;psnr&quot;: 30.139906938102413,
+          &quot;rmse&quot;: 7.934961675509986,
+          &quot;snr_db&quot;: 18.908360113587342,
+          &quot;snr_linear&quot;: 77.7742821608474,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 3,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 656.4937960487864,
+          &quot;mse&quot;: 46.764768256352596,
+          &quot;psnr&quot;: 31.431615743352253,
+          &quot;rmse&quot;: 6.838477042174858,
+          &quot;snr_db&quot;: 20.225667241968914,
+          &quot;snr_linear&quot;: 105.33355072078163,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 4,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 642.4472032364913,
+          &quot;mse&quot;: 44.78498360963429,
+          &quot;psnr&quot;: 31.61947941260081,
+          &quot;rmse&quot;: 6.692158367046785,
+          &quot;snr_db&quot;: 20.405697565706507,
+          &quot;snr_linear&quot;: 109.7917624123486,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 5,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 642.5672113169503,
+          &quot;mse&quot;: 44.801716694839655,
+          &quot;psnr&quot;: 31.617857054230715,
+          &quot;rmse&quot;: 6.693408451218232,
+          &quot;snr_db&quot;: 20.42698839306987,
+          &quot;snr_linear&quot;: 110.33132640541578,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 6,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 650.8639608745326,
+          &quot;mse&quot;: 45.96613450144152,
+          &quot;psnr&quot;: 31.506423773542593,
+          &quot;rmse&quot;: 6.779832925776381,
+          &quot;snr_db&quot;: 20.2938067848152,
+          &quot;snr_linear&quot;: 106.9992364314414,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 7,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 645.8852492179473,
+          &quot;mse&quot;: 45.26559843287,
+          &quot;psnr&quot;: 31.573120945425906,
+          &quot;rmse&quot;: 6.727971346020285,
+          &quot;snr_db&quot;: 20.38838058048862,
+          &quot;snr_linear&quot;: 109.35485222625216,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 8,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 635.1107156552977,
+          &quot;mse&quot;: 43.76797104385681,
+          &quot;psnr&quot;: 31.71923946420225,
+          &quot;rmse&quot;: 6.615736621409351,
+          &quot;snr_db&quot;: 20.541814697569972,
+          &quot;snr_linear&quot;: 113.28736350973436,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 9,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 647.4357542604968,
+          &quot;mse&quot;: 45.483187488591405,
+          &quot;psnr&quot;: 31.552294681723833,
+          &quot;rmse&quot;: 6.744122440213508,
+          &quot;snr_db&quot;: 20.37700581066328,
+          &quot;snr_linear&quot;: 109.06881158062491,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 10,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 642.4694414985189,
+          &quot;mse&quot;: 44.788084121030685,
+          &quot;psnr&quot;: 31.619178756382333,
+          &quot;rmse&quot;: 6.692390015609572,
+          &quot;snr_db&quot;: 20.455929288134804,
+          &quot;snr_linear&quot;: 111.06901715046372,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 11,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 633.2736151399566,
+          &quot;mse&quot;: 43.51513364067165,
+          &quot;psnr&quot;: 31.744400392323126,
+          &quot;rmse&quot;: 6.596600157707882,
+          &quot;snr_db&quot;: 20.554012089032355,
+          &quot;snr_linear&quot;: 113.60598431656037,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 12,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 637.1461361886172,
+          &quot;mse&quot;: 44.04895820964453,
+          &quot;psnr&quot;: 31.691447193832477,
+          &quot;rmse&quot;: 6.636938918631429,
+          &quot;snr_db&quot;: 20.530711777055288,
+          &quot;snr_linear&quot;: 112.99810951769365,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 13,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 625.4095895829187,
+          &quot;mse&quot;: 42.441097519778076,
+          &quot;psnr&quot;: 31.852937547097582,
+          &quot;rmse&quot;: 6.514683224822069,
+          &quot;snr_db&quot;: 20.677022346397532,
+          &quot;snr_linear&quot;: 116.86978218805368,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 14,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 622.9460304751107,
+          &quot;mse&quot;: 42.107395495301375,
+          &quot;psnr&quot;: 31.887219814044276,
+          &quot;rmse&quot;: 6.489021150782403,
+          &quot;snr_db&quot;: 20.73630858543784,
+          &quot;snr_linear&quot;: 118.47612971210376,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 15,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 635.8746348448785,
+          &quot;mse&quot;: 43.87332370216011,
+          &quot;psnr&quot;: 31.708798244609117,
+          &quot;rmse&quot;: 6.623694112967484,
+          &quot;snr_db&quot;: 20.556642445989194,
+          &quot;snr_linear&quot;: 113.67481199344392,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 16,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 628.5220961736522,
+          &quot;mse&quot;: 42.864586087079175,
+          &quot;psnr&quot;: 31.809817264588467,
+          &quot;rmse&quot;: 6.547105168475544,
+          &quot;snr_db&quot;: 20.69466947997475,
+          &quot;snr_linear&quot;: 117.34563731389218,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 17,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 630.27151781408,
+          &quot;mse&quot;: 43.103535825484386,
+          &quot;psnr&quot;: 31.785674636419316,
+          &quot;rmse&quot;: 6.565328310563332,
+          &quot;snr_db&quot;: 20.65673584841178,
+          &quot;snr_linear&quot;: 116.32514025501631,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 18,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 614.6408634712288,
+          &quot;mse&quot;: 40.99212142455055,
+          &quot;psnr&quot;: 32.00379966358788,
+          &quot;rmse&quot;: 6.402508994491968,
+          &quot;snr_db&quot;: 20.899362733863185,
+          &quot;snr_linear&quot;: 123.0088259398773,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 19,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 608.6667176509309,
+          &quot;mse&quot;: 40.199129033849616,
+          &quot;psnr&quot;: 32.08863717233458,
+          &quot;rmse&quot;: 6.340278308863864,
+          &quot;snr_db&quot;: 20.963925758082365,
+          &quot;snr_linear&quot;: 124.85115828797045,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 20,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 615.3457931232001,
+          &quot;mse&quot;: 41.086202811894545,
+          &quot;psnr&quot;: 31.993843552605398,
+          &quot;rmse&quot;: 6.409852011700001,
+          &quot;snr_db&quot;: 20.89585341393944,
+          &quot;snr_linear&quot;: 122.90946871108041,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 21,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 610.8872120685709,
+          &quot;mse&quot;: 40.492967216678714,
+          &quot;psnr&quot;: 32.057007589916985,
+          &quot;rmse&quot;: 6.363408459047613,
+          &quot;snr_db&quot;: 20.932667854024945,
+          &quot;snr_linear&quot;: 123.9557808214601,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 22,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 629.3695587178418,
+          &quot;mse&quot;: 42.980256232713856,
+          &quot;psnr&quot;: 31.798113605984327,
+          &quot;rmse&quot;: 6.555932903310852,
+          &quot;snr_db&quot;: 20.697227024194348,
+          &quot;snr_linear&quot;: 117.41476207947471,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 23,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 625.5813633430689,
+          &quot;mse&quot;: 42.464414297110764,
+          &quot;psnr&quot;: 31.85055222539839,
+          &quot;rmse&quot;: 6.5164725348236345,
+          &quot;snr_db&quot;: 20.73847302738205,
+          &quot;snr_linear&quot;: 118.53519070112297,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 24,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 630.1823133074738,
+          &quot;mse&quot;: 43.091335504075424,
+          &quot;psnr&quot;: 31.786904067409584,
+          &quot;rmse&quot;: 6.564399096952853,
+          &quot;snr_db&quot;: 20.643968966381788,
+          &quot;snr_linear&quot;: 115.98368332510903,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 25,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 628.5933259878437,
+          &quot;mse&quot;: 42.874302243539454,
+          &quot;psnr&quot;: 31.80883295671226,
+          &quot;rmse&quot;: 6.547847145706705,
+          &quot;snr_db&quot;: 20.61579776601553,
+          &quot;snr_linear&quot;: 115.23377160816288,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 26,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 626.6465539679962,
+          &quot;mse&quot;: 42.60914752603784,
+          &quot;psnr&quot;: 31.835775154363194,
+          &quot;rmse&quot;: 6.52756827049996,
+          &quot;snr_db&quot;: 20.616051416744234,
+          &quot;snr_linear&quot;: 115.2405020606419,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 27,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 623.5412114887613,
+          &quot;mse&quot;: 42.187895228393245,
+          &quot;psnr&quot;: 31.878925020775508,
+          &quot;rmse&quot;: 6.49522095300793,
+          &quot;snr_db&quot;: 20.63629133515783,
+          &quot;snr_linear&quot;: 115.77882387230368,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 28,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 608.0758486401804,
+          &quot;mse&quot;: 40.12111954204379,
+          &quot;psnr&quot;: 32.097073177720674,
+          &quot;rmse&quot;: 6.334123423335213,
+          &quot;snr_db&quot;: 20.817309358149956,
+          &quot;snr_linear&quot;: 120.70657740327754,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 29,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 619.0363044375619,
+          &quot;mse&quot;: 41.58050631637519,
+          &quot;psnr&quot;: 31.94190587535061,
+          &quot;rmse&quot;: 6.448294837891269,
+          &quot;snr_db&quot;: 20.67498719208631,
+          &quot;snr_linear&quot;: 116.81502848278947,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 30,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 621.1260118133422,
+          &quot;mse&quot;: 41.86171034626173,
+          &quot;psnr&quot;: 31.912633925085963,
+          &quot;rmse&quot;: 6.4700626230556475,
+          &quot;snr_db&quot;: 20.640022492493884,
+          &quot;snr_linear&quot;: 115.87833575806972,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 31,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 627.2106701937021,
+          &quot;mse&quot;: 42.68589678871885,
+          &quot;psnr&quot;: 31.82795950914346,
+          &quot;rmse&quot;: 6.533444481184397,
+          &quot;snr_db&quot;: 20.574057467463103,
+          &quot;snr_linear&quot;: 114.13155824268703,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 32,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 623.4992576518827,
+          &quot;mse&quot;: 42.182218347704946,
+          &quot;psnr&quot;: 31.879509454731224,
+          &quot;rmse&quot;: 6.494783933873778,
+          &quot;snr_db&quot;: 20.60598731150055,
+          &quot;snr_linear&quot;: 114.9737591462029,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 33,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 620.0625703783104,
+          &quot;mse&quot;: 41.71848862675316,
+          &quot;psnr&quot;: 31.927517944056202,
+          &quot;rmse&quot;: 6.4589851081074,
+          &quot;snr_db&quot;: 20.67757744178642,
+          &quot;snr_linear&quot;: 116.88472090498747,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 34,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 635.1844157199592,
+          &quot;mse&quot;: 43.77812955441689,
+          &quot;psnr&quot;: 31.718231587193394,
+          &quot;rmse&quot;: 6.616504330416243,
+          &quot;snr_db&quot;: 20.44984994482807,
+          &quot;snr_linear&quot;: 110.91364922927936,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 35,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 634.058038930507,
+          &quot;mse&quot;: 43.62300311766497,
+          &quot;psnr&quot;: 31.73364800667506,
+          &quot;rmse&quot;: 6.604771238859448,
+          &quot;snr_db&quot;: 20.478194963566622,
+          &quot;snr_linear&quot;: 111.6399147947437,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 36,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 622.9690097897984,
+          &quot;mse&quot;: 42.11050207882834,
+          &quot;psnr&quot;: 31.886899413720165,
+          &quot;rmse&quot;: 6.489260518643734,
+          &quot;snr_db&quot;: 20.612947507314843,
+          &quot;snr_linear&quot;: 115.15816891956668,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 37,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 622.00444161448,
+          &quot;mse&quot;: 41.980200237428505,
+          &quot;psnr&quot;: 31.900358551159815,
+          &quot;rmse&quot;: 6.479212933484167,
+          &quot;snr_db&quot;: 20.64389595940762,
+          &quot;snr_linear&quot;: 115.98173360045138,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 38,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 640.6601308685773,
+          &quot;mse&quot;: 44.536176571673465,
+          &quot;psnr&quot;: 31.643674307271155,
+          &quot;rmse&quot;: 6.673543029881014,
+          &quot;snr_db&quot;: 20.37792615826116,
+          &quot;snr_linear&quot;: 109.09192765968257,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 39,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 640.8380613902387,
+          &quot;mse&quot;: 44.56091806927078,
+          &quot;psnr&quot;: 31.641262310291896,
+          &quot;rmse&quot;: 6.675396472814987,
+          &quot;snr_db&quot;: 20.398154215542768,
+          &quot;snr_linear&quot;: 109.60122836163299,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 40,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 643.1239798408495,
+          &quot;mse&quot;: 44.87938947985389,
+          &quot;psnr&quot;: 31.610334205372297,
+          &quot;rmse&quot;: 6.699208123342183,
+          &quot;snr_db&quot;: 20.37001567781596,
+          &quot;snr_linear&quot;: 108.89340243242982,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 41,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 632.0996021772592,
+          &quot;mse&quot;: 43.35393956951489,
+          &quot;psnr&quot;: 31.76051792952732,
+          &quot;rmse&quot;: 6.584370856013116,
+          &quot;snr_db&quot;: 20.52397674830395,
+          &quot;snr_linear&quot;: 112.82300812008081,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 42,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 634.456318309383,
+          &quot;mse&quot;: 43.67782333362599,
+          &quot;psnr&quot;: 31.728193735189734,
+          &quot;rmse&quot;: 6.6089199823894065,
+          &quot;snr_db&quot;: 20.501542798189092,
+          &quot;snr_linear&quot;: 112.24171136492087,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 43,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 642.5096629956175,
+          &quot;mse&quot;: 44.79369217043642,
+          &quot;psnr&quot;: 31.618634997369025,
+          &quot;rmse&quot;: 6.692808989537683,
+          &quot;snr_db&quot;: 20.38148232049384,
+          &quot;snr_linear&quot;: 109.18129270709265,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 44,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 650.80071862518,
+          &quot;mse&quot;: 45.95720218783103,
+          &quot;psnr&quot;: 31.50726779306225,
+          &quot;rmse&quot;: 6.779174152345625,
+          &quot;snr_db&quot;: 20.29559776265053,
+          &quot;snr_linear&quot;: 107.04337072001346,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 45,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 670.2138108940876,
+          &quot;mse&quot;: 48.73986027703731,
+          &quot;psnr&quot;: 31.251960810130225,
+          &quot;rmse&quot;: 6.981393863480079,
+          &quot;snr_db&quot;: 20.024623211738344,
+          &quot;snr_linear&quot;: 100.56858072199817,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 46,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 696.064295098542,
+          &quot;mse&quot;: 52.57221168739475,
+          &quot;psnr&quot;: 30.92324112907378,
+          &quot;rmse&quot;: 7.250669740609811,
+          &quot;snr_db&quot;: 19.71488303983112,
+          &quot;snr_linear&quot;: 93.6457999734905,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 47,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 801.2557466713827,
+          &quot;mse&quot;: 69.6626271239057,
+          &quot;psnr&quot;: 29.700805122802674,
+          &quot;rmse&quot;: 8.346414027826903,
+          &quot;snr_db&quot;: 18.48418194660276,
+          &quot;snr_linear&quot;: 70.53719650236985,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 48,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 1117.4003805069333,
+          &quot;mse&quot;: 135.47999244325513,
+          &quot;psnr&quot;: 26.812051971192083,
+          &quot;rmse&quot;: 11.639587296947221,
+          &quot;snr_db&quot;: 15.625404619421332,
+          &quot;snr_linear&quot;: 36.52081510413346,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      }
+    ],
+    &quot;volume&quot;: {
+      &quot;frobenius_error&quot;: 4625.846207908991,
+      &quot;mse&quot;: 48.3725159578134,
+      &quot;psnr&quot;: 31.284816843089235,
+      &quot;rmse&quot;: 6.95503529522413,
+      &quot;snr_db&quot;: 20.0841225380848,
+      &quot;snr_linear&quot;: 101.95587444520203,
+      &quot;status&quot;: {
+        &quot;frobenius_error&quot;: &quot;finite&quot;,
+        &quot;mse&quot;: &quot;finite&quot;,
+        &quot;psnr&quot;: &quot;finite&quot;,
+        &quot;rmse&quot;: &quot;finite&quot;,
+        &quot;snr_db&quot;: &quot;finite&quot;,
+        &quot;snr_linear&quot;: &quot;finite&quot;
+      }
+    }
+  },
+  &quot;environment&quot;: {
+    &quot;arch&quot;: &quot;x86_64&quot;,
+    &quot;available_threads&quot;: 8,
+    &quot;commit&quot;: &quot;b5111438446454a9b95770c6f0da410965628409&quot;,
+    &quot;commit_kind&quot;: &quot;checkout HEAD; not a clean-tree claim&quot;,
+    &quot;cpu_model&quot;: &quot;Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz&quot;,
+    &quot;cuda&quot;: {
+      &quot;compiled&quot;: true,
+      &quot;status&quot;: &quot;not probed for CPU execution&quot;
+    },
+    &quot;dependency_versions&quot;: &quot;cudarc=0.19.10,rand_chacha=0.9.0,rand_distr=0.5.1,realfft=3.5.1,rustfft=6.4.1&quot;,
+    &quot;fft_backend&quot;: &quot;RustFFT / RealFFT&quot;,
+    &quot;fft_version_source&quot;: &quot;resolved Cargo.lock embedded at build; explicit GPU runtime diagnostics below&quot;,
+    &quot;os&quot;: &quot;linux&quot;,
+    &quot;package_version&quot;: &quot;0.1.0&quot;,
+    &quot;peak_rss_bytes&quot;: 138670080,
+    &quot;rustc&quot;: &quot;rustc 1.95.0 (59807616e 2026-04-14)&quot;,
+    &quot;source_hash_rule&quot;: &quot;sorted production workspace paths UTF8 + NUL + u64 LE byte length + source bytes; excludes tests/docs/data&quot;,
+    &quot;source_tree_sha256&quot;: &quot;64a42a1d7d032927305f2fefafdf2197b77c39bafe61099ed9b68d31c578624c&quot;,
+    &quot;tensor_hash_definition&quot;: &quot;core hash_tensor: SHA256(dtype UTF8 + each axis u64 LE + C-order precision-preserving float bytes)&quot;
+  },
+  &quot;hashes&quot;: {
+    &quot;clean&quot;: &quot;252b29ccf96ab0b6d6ce309ab3f7935a6ad896629c66656d6c17aa2a9c601e9b&quot;,
+    &quot;observation&quot;: &quot;13012e51a157057295036b64c2f4874213c8f6d177c8df7e3d139ccca052131f&quot;,
+    &quot;output&quot;: &quot;b0339ce07b11db700334c419ab96168c450abe73d421b64888074b49ce89e1d4&quot;
+  },
+  &quot;noisy&quot;: {
+    &quot;aggregation&quot;: &quot;one MSE over all voxels; not the mean of frame PSNR&quot;,
+    &quot;data_range&quot;: 255.0,
+    &quot;per_frame&quot;: [
+      {
+        &quot;frame&quot;: 1,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2876.047940737185,
+          &quot;mse&quot;: 897.5316577060116,
+          &quot;psnr&quot;: 18.60030584927242,
+          &quot;rmse&quot;: 29.958832716012346,
+          &quot;snr_db&quot;: 7.395105960089805,
+          &quot;snr_linear&quot;: 5.489219481579072,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 2,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2868.7716337886286,
+          &quot;mse&quot;: 892.9959512619658,
+          &quot;psnr&quot;: 18.6223087101472,
+          &quot;rmse&quot;: 29.883037851964882,
+          &quot;snr_db&quot;: 7.390761885632127,
+          &quot;snr_linear&quot;: 5.48373157942496,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 3,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2885.1331498035543,
+          &quot;mse&quot;: 903.2110777013214,
+          &quot;psnr&quot;: 18.572911053842883,
+          &quot;rmse&quot;: 30.05347031045369,
+          &quot;snr_db&quot;: 7.366962552459545,
+          &quot;snr_linear&quot;: 5.453762925065714,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 4,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2866.0591465526204,
+          &quot;mse&quot;: 891.3080546373628,
+          &quot;psnr&quot;: 18.63052529662934,
+          &quot;rmse&quot;: 29.854782776589797,
+          &quot;snr_db&quot;: 7.416743449735035,
+          &quot;snr_linear&quot;: 5.516636200612404,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 5,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2874.5739757410884,
+          &quot;mse&quot;: 896.6119294713463,
+          &quot;psnr&quot;: 18.60475847987578,
+          &quot;rmse&quot;: 29.94347891396967,
+          &quot;snr_db&quot;: 7.413889818714933,
+          &quot;snr_linear&quot;: 5.513012559509211,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 6,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2886.7672965120087,
+          &quot;mse&quot;: 904.2345295368111,
+          &quot;psnr&quot;: 18.567992736739768,
+          &quot;rmse&quot;: 30.07049267200009,
+          &quot;snr_db&quot;: 7.3553757480123725,
+          &quot;snr_linear&quot;: 5.4392318947149345,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 7,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2852.146203260314,
+          &quot;mse&quot;: 882.6755604136528,
+          &quot;psnr&quot;: 18.672792588919116,
+          &quot;rmse&quot;: 29.709856283961603,
+          &quot;snr_db&quot;: 7.488052223981826,
+          &quot;snr_linear&quot;: 5.60796406919845,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 8,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2841.8939112527873,
+          &quot;mse&quot;: 876.3412546457971,
+          &quot;psnr&quot;: 18.70407103843997,
+          &quot;rmse&quot;: 29.60306157554987,
+          &quot;snr_db&quot;: 7.5266462718076905,
+          &quot;snr_linear&quot;: 5.658021940018129,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 9,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2855.543111471876,
+          &quot;mse&quot;: 884.7793469481859,
+          &quot;psnr&quot;: 18.66245384352046,
+          &quot;rmse&quot;: 29.745240744498705,
+          &quot;snr_db&quot;: 7.487164972459903,
+          &quot;snr_linear&quot;: 5.606818494792379,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 10,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2900.5564155517027,
+          &quot;mse&quot;: 912.8936110892082,
+          &quot;psnr&quot;: 18.52660193201201,
+          &quot;rmse&quot;: 30.21412932866357,
+          &quot;snr_db&quot;: 7.363352463764477,
+          &quot;snr_linear&quot;: 5.449231348480818,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 11,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2887.7408555058896,
+          &quot;mse&quot;: 904.8445365188679,
+          &quot;psnr&quot;: 18.565063924160583,
+          &quot;rmse&quot;: 30.080633911519683,
+          &quot;snr_db&quot;: 7.3746756208698105,
+          &quot;snr_linear&quot;: 5.463457412180648,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 12,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2891.51447655112,
+          &quot;mse&quot;: 907.2109340391381,
+          &quot;psnr&quot;: 18.553720850110473,
+          &quot;rmse&quot;: 30.119942464074164,
+          &quot;snr_db&quot;: 7.392985433333276,
+          &quot;snr_linear&quot;: 5.486539918288718,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 13,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2883.451504166516,
+          &quot;mse&quot;: 902.1584827343904,
+          &quot;psnr&quot;: 18.577975238457864,
+          &quot;rmse&quot;: 30.035953168401207,
+          &quot;snr_db&quot;: 7.4020600377578045,
+          &quot;snr_linear&quot;: 5.498016055809492,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 14,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2916.6962026866136,
+          &quot;mse&quot;: 923.0812433557411,
+          &quot;psnr&quot;: 18.47840434502524,
+          &quot;rmse&quot;: 30.382252111318888,
+          &quot;snr_db&quot;: 7.327493116418803,
+          &quot;snr_linear&quot;: 5.404422727087743,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 15,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2853.811361467337,
+          &quot;mse&quot;: 883.7065198394159,
+          &quot;psnr&quot;: 18.66772301710312,
+          &quot;rmse&quot;: 29.72720168195143,
+          &quot;snr_db&quot;: 7.515567218483197,
+          &quot;snr_linear&quot;: 5.643606459163424,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 16,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2894.1986148237115,
+          &quot;mse&quot;: 908.8960093367501,
+          &quot;psnr&quot;: 18.54566164284822,
+          &quot;rmse&quot;: 30.147902237746994,
+          &quot;snr_db&quot;: 7.430513858234504,
+          &quot;snr_linear&quot;: 5.534155856020349,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 17,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2886.0287782507094,
+          &quot;mse&quot;: 903.771930218238,
+          &quot;psnr&quot;: 18.570215121894297,
+          &quot;rmse&quot;: 30.062799773444887,
+          &quot;snr_db&quot;: 7.441276333886762,
+          &quot;snr_linear&quot;: 5.547887340532729,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 18,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2901.962992200648,
+          &quot;mse&quot;: 913.7792109485828,
+          &quot;psnr&quot;: 18.522390875082774,
+          &quot;rmse&quot;: 30.22878116875675,
+          &quot;snr_db&quot;: 7.417953945358074,
+          &quot;snr_linear&quot;: 5.518174049926577,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 19,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2850.779246741671,
+          &quot;mse&quot;: 881.8296781307519,
+          &quot;psnr&quot;: 18.676956498755374,
+          &quot;rmse&quot;: 29.695617153559073,
+          &quot;snr_db&quot;: 7.5522450845031575,
+          &quot;snr_linear&quot;: 5.691470752813036,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 20,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2889.6787371780806,
+          &quot;mse&quot;: 906.0593754447814,
+          &quot;psnr&quot;: 18.559237022825997,
+          &quot;rmse&quot;: 30.10082017893834,
+          &quot;snr_db&quot;: 7.46124688416004,
+          &quot;snr_linear&quot;: 5.573457430962167,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 21,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2892.7120229233083,
+          &quot;mse&quot;: 907.9625485639168,
+          &quot;psnr&quot;: 18.55012425659019,
+          &quot;rmse&quot;: 30.132416905451127,
+          &quot;snr_db&quot;: 7.425784520698153,
+          &quot;snr_linear&quot;: 5.528132605315113,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 22,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2870.1454693466003,
+          &quot;mse&quot;: 893.8514556435348,
+          &quot;psnr&quot;: 18.61815009135174,
+          &quot;rmse&quot;: 29.897348639027086,
+          &quot;snr_db&quot;: 7.51726350956176,
+          &quot;snr_linear&quot;: 5.645811200302494,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 23,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2902.0098600810106,
+          &quot;mse&quot;: 913.8087269973316,
+          &quot;psnr&quot;: 18.522250595571904,
+          &quot;rmse&quot;: 30.229269375843863,
+          &quot;snr_db&quot;: 7.410171397555565,
+          &quot;snr_linear&quot;: 5.50829434870807,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 24,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2895.822931437929,
+          &quot;mse&quot;: 909.9164985071355,
+          &quot;psnr&quot;: 18.540788211858107,
+          &quot;rmse&quot;: 30.16482220247843,
+          &quot;snr_db&quot;: 7.3978531108303125,
+          &quot;snr_linear&quot;: 5.492692812319105,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 25,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2910.386693995272,
+          &quot;mse&quot;: 919.0918737613637,
+          &quot;psnr&quot;: 18.497214346033648,
+          &quot;rmse&quot;: 30.316528062450747,
+          &quot;snr_db&quot;: 7.304179155336921,
+          &quot;snr_linear&quot;: 5.375488233153672,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 26,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2886.722692661666,
+          &quot;mse&quot;: 904.206586841126,
+          &quot;psnr&quot;: 18.56812694468756,
+          &quot;rmse&quot;: 30.070028048559017,
+          &quot;snr_db&quot;: 7.348403207068602,
+          &quot;snr_linear&quot;: 5.430506285550123,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 27,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2886.120648558176,
+          &quot;mse&quot;: 903.8294702727721,
+          &quot;psnr&quot;: 18.569938630316294,
+          &quot;rmse&quot;: 30.063756755814335,
+          &quot;snr_db&quot;: 7.327304944698618,
+          &quot;snr_linear&quot;: 5.404188568577245,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 28,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2882.276704315907,
+          &quot;mse&quot;: 901.4235026304434,
+          &quot;psnr&quot;: 18.581514837142173,
+          &quot;rmse&quot;: 30.023715669957365,
+          &quot;snr_db&quot;: 7.30175101757145,
+          &quot;snr_linear&quot;: 5.372483641014291,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 29,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2824.1186139544047,
+          &quot;mse&quot;: 865.4129715368651,
+          &quot;psnr&quot;: 18.75856960385766,
+          &quot;rmse&quot;: 29.41790222869172,
+          &quot;snr_db&quot;: 7.4916509205933615,
+          &quot;snr_linear&quot;: 5.612612925191479,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 30,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2838.200878218117,
+          &quot;mse&quot;: 874.0651285935428,
+          &quot;psnr&quot;: 18.715365667518437,
+          &quot;rmse&quot;: 29.56459248143872,
+          &quot;snr_db&quot;: 7.442754234926361,
+          &quot;snr_linear&quot;: 5.549775603926334,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 31,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2913.472981346463,
+          &quot;mse&quot;: 921.0421889144798,
+          &quot;psnr&quot;: 18.488008370846174,
+          &quot;rmse&quot;: 30.348676889025654,
+          &quot;snr_db&quot;: 7.234106329165815,
+          &quot;snr_linear&quot;: 5.2894514215736415,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 32,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2876.9326806994422,
+          &quot;mse&quot;: 898.0839463190624,
+          &quot;psnr&quot;: 18.597634276313354,
+          &quot;rmse&quot;: 29.968048757285857,
+          &quot;snr_db&quot;: 7.324112133082679,
+          &quot;snr_linear&quot;: 5.4002170202901745,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 33,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2878.763354646657,
+          &quot;mse&quot;: 899.2272625929334,
+          &quot;psnr&quot;: 18.59210895589777,
+          &quot;rmse&quot;: 29.987118277569344,
+          &quot;snr_db&quot;: 7.342168453627982,
+          &quot;snr_linear&quot;: 5.42271581675048,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 34,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2898.1803621109857,
+          &quot;mse&quot;: 911.3985906386463,
+          &quot;psnr&quot;: 18.533720082018316,
+          &quot;rmse&quot;: 30.189378771989436,
+          &quot;snr_db&quot;: 7.265338439652995,
+          &quot;snr_linear&quot;: 5.327627401650988,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 35,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2882.462858088314,
+          &quot;mse&quot;: 901.53994447251,
+          &quot;psnr&quot;: 18.58095387125433,
+          &quot;rmse&quot;: 30.02565477175327,
+          &quot;snr_db&quot;: 7.325500828145889,
+          &quot;snr_linear&quot;: 5.401944063605997,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 36,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2839.4542515582384,
+          &quot;mse&quot;: 874.8372880525344,
+          &quot;psnr&quot;: 18.711530752422117,
+          &quot;rmse&quot;: 29.57764845373165,
+          &quot;snr_db&quot;: 7.437578846016795,
+          &quot;snr_linear&quot;: 5.543166001161888,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 37,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2869.71087336585,
+          &quot;mse&quot;: 893.5807830636056,
+          &quot;psnr&quot;: 18.61946540396856,
+          &quot;rmse&quot;: 29.892821597560935,
+          &quot;snr_db&quot;: 7.363002812216369,
+          &quot;snr_linear&quot;: 5.448792647194232,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 38,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2895.435084085424,
+          &quot;mse&quot;: 909.6727784453956,
+          &quot;psnr&quot;: 18.541951620325243,
+          &quot;rmse&quot;: 30.16078212588983,
+          &quot;snr_db&quot;: 7.276203471315245,
+          &quot;snr_linear&quot;: 5.340972564990843,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 39,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2846.3837577264185,
+          &quot;mse&quot;: 879.1124670408819,
+          &quot;psnr&quot;: 18.690359218683565,
+          &quot;rmse&quot;: 29.649830809650194,
+          &quot;snr_db&quot;: 7.447251123934433,
+          &quot;snr_linear&quot;: 5.555525078325438,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 40,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2895.8996346370004,
+          &quot;mse&quot;: 909.9647020280722,
+          &quot;psnr&quot;: 18.54055814713575,
+          &quot;rmse&quot;: 30.165621194135422,
+          &quot;snr_db&quot;: 7.300239619579417,
+          &quot;snr_linear&quot;: 5.370614276201587,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 41,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2876.922306136585,
+          &quot;mse&quot;: 898.0774691347925,
+          &quot;psnr&quot;: 18.597665598725275,
+          &quot;rmse&quot;: 29.967940688922763,
+          &quot;snr_db&quot;: 7.3611244175019035,
+          &quot;snr_linear&quot;: 5.446436464775326,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 42,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2878.54609298049,
+          &quot;mse&quot;: 899.0915374797355,
+          &quot;psnr&quot;: 18.592764508937943,
+          &quot;rmse&quot;: 29.984855135213436,
+          &quot;snr_db&quot;: 7.3661135719373005,
+          &quot;snr_linear&quot;: 5.452696900477,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 43,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2898.82083384998,
+          &quot;mse&quot;: 911.8014568969934,
+          &quot;psnr&quot;: 18.531800790758652,
+          &quot;rmse&quot;: 30.196050352603955,
+          &quot;snr_db&quot;: 7.2946481138834685,
+          &quot;snr_linear&quot;: 5.3637041038905915,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 44,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2861.586423812685,
+          &quot;mse&quot;: 888.5283052245088,
+          &quot;psnr&quot;: 18.644090934907886,
+          &quot;rmse&quot;: 29.808191914715472,
+          &quot;snr_db&quot;: 7.432420904496166,
+          &quot;snr_linear&quot;: 5.536586512912042,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 45,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2869.3846383205164,
+          &quot;mse&quot;: 893.377626153403,
+          &quot;psnr&quot;: 18.620452891142147,
+          &quot;rmse&quot;: 29.889423315838716,
+          &quot;snr_db&quot;: 7.393115292750272,
+          &quot;snr_linear&quot;: 5.4867039750651445,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 46,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2891.846243389475,
+          &quot;mse&quot;: 907.419129275805,
+          &quot;psnr&quot;: 18.55272430492291,
+          &quot;rmse&quot;: 30.123398368640363,
+          &quot;snr_db&quot;: 7.344366215680251,
+          &quot;snr_linear&quot;: 5.425460695071372,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 47,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2949.884334287002,
+          &quot;mse&quot;: 944.2076373341871,
+          &quot;psnr&quot;: 18.380128519166274,
+          &quot;rmse&quot;: 30.727961815489603,
+          &quot;snr_db&quot;: 7.163505342966356,
+          &quot;snr_linear&quot;: 5.204158729517979,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      },
+      {
+        &quot;frame&quot;: 48,
+        &quot;metrics&quot;: {
+          &quot;frobenius_error&quot;: 2882.195560557725,
+          &quot;mse&quot;: 901.3727484048023,
+          &quot;psnr&quot;: 18.581759371488438,
+          &quot;rmse&quot;: 30.022870422476302,
+          &quot;snr_db&quot;: 7.395112019717689,
+          &quot;snr_linear&quot;: 5.489227140587423,
+          &quot;status&quot;: {
+            &quot;frobenius_error&quot;: &quot;finite&quot;,
+            &quot;mse&quot;: &quot;finite&quot;,
+            &quot;psnr&quot;: &quot;finite&quot;,
+            &quot;rmse&quot;: &quot;finite&quot;,
+            &quot;snr_db&quot;: &quot;finite&quot;,
+            &quot;snr_linear&quot;: &quot;finite&quot;
+          }
+        }
+      }
+    ],
+    &quot;volume&quot;: {
+      &quot;frobenius_error&quot;: 19956.41791457693,
+      &quot;mse&quot;: 900.2880316416355,
+      &quot;psnr&quot;: 18.58698884161743,
+      &quot;rmse&quot;: 30.004800143337658,
+      &quot;snr_db&quot;: 7.386294536612993,
+      &quot;snr_linear&quot;: 5.4780936658686015,
+      &quot;status&quot;: {
+        &quot;frobenius_error&quot;: &quot;finite&quot;,
+        &quot;mse&quot;: &quot;finite&quot;,
+        &quot;psnr&quot;: &quot;finite&quot;,
+        &quot;rmse&quot;: &quot;finite&quot;,
+        &quot;snr_db&quot;: &quot;finite&quot;,
+        &quot;snr_linear&quot;: &quot;finite&quot;
+      }
+    }
+  },
+  &quot;observation&quot;: {
+    &quot;clipped&quot;: false,
+    &quot;generator&quot;: &quot;rand_chacha ChaCha8 + rand_distr StandardNormal; locked Cargo dependency versions&quot;,
+    &quot;quantized&quot;: false,
+    &quot;seed&quot;: 0,
+    &quot;stream&quot;: 0,
+    &quot;tensor_hash&quot;: &quot;432a03c61747fc11c3d8754d94c892dbf4e25e1fe55864c4fdee359747790b82&quot;
+  },
+  &quot;shape&quot;: [
+    96,
+    96,
+    48
+  ],
+  &quot;sigma&quot;: 30.0,
+  &quot;timing&quot;: {
+    &quot;construction_and_calibration_seconds&quot;: 0.403444934,
+    &quot;denoise_transfer_inclusive_seconds&quot;: 8.221303106
+  },
+  &quot;transform&quot;: {
+    &quot;backend&quot;: &quot;cpu&quot;,
+    &quot;boundary&quot;: &quot;pyramid=periodic;directional=zero-linear-same-floor(k/2);padding=terminal-high&quot;,
+    &quot;dtype&quot;: &quot;float64&quot;,
+    &quot;fingerprint&quot;: &quot;d70222fc3687220737fc732e68b9f43ab544f35d7694cd4f96061d97614a0fc8&quot;,
+    &quot;format_version&quot;: 1,
+    &quot;implementation&quot;: &quot;shearlet3d-0.1.0;finite-cartesian/v1;pyramid/v1;linear-r2c/v1;rustfft6.4.1;realfft3.5.1;cudarc0.19.10&quot;,
+    &quot;options&quot;: {
+      &quot;directions&quot;: [
+        [
+          8,
+          8
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      &quot;filter_kind&quot;: &quot;weighted&quot;,
+      &quot;filter_sizes&quot;: [
+        24,
+        24,
+        24
+      ],
+      &quot;levels&quot;: 3,
+      &quot;pyramid_mode&quot;: 1.5
+    },
+    &quot;original_shape&quot;: [
+      96,
+      96,
+      48
+    ],
+    &quot;padded_shape&quot;: [
+      96,
+      96,
+      48
+    ],
+    &quot;shape_ladder&quot;: [
+      [
+        96,
+        96,
+        48
+      ],
+      [
+        64,
+        64,
+        32
+      ],
+      [
+        32,
+        32,
+        16
+      ],
+      [
+        16,
+        16,
+        8
+      ]
+    ]
+  },
+  &quot;workflow&quot;: &quot;original deterministic synthetic demo&quot;
+}</pre><p>The 2012 paper's separate video-enhancement routine is not included in this repository. This report implements fixed-multiplier hard-threshold denoising, not a new enhancement algorithm. <a href="https://doi.org/10.1109/TIP.2012.2183883">Published paper</a>. The authors' published Barbara enhancement demonstrations: <a href="https://www.math.uh.edu/~dlabate/barbara.avi">original</a>, <a href="https://www.math.uh.edu/~dlabate/barbara_wenhanced.avi">wavelet enhancement</a>, <a href="https://www.math.uh.edu/~dlabate/barbara_shenhanced.avi">3D shearlet enhancement</a>; these external videos are links, not redistributed assets or newly implemented functionality.</p>

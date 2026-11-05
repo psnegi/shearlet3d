@@ -1,0 +1,52 @@
+name: CPU contracts
+on:
+  workflow_call:
+    inputs:
+      skip_installed:
+        type: boolean
+        default: false
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cpu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  numerical:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Locked CPU numerical and consumer contracts
+        run: cargo test --workspace --locked
+      - name: Audit locked Rust closure
+        run: |
+          cargo install cargo-deny --locked
+          cargo deny check licenses bans sources advisories
+      - name: Build exact installed wheel and native artifact; no NVIDIA runtime
+        run: |
+          python -m pip install maturin tomli packaging
+          python tools/release/build_cpu.py --target ${{ runner.os == 'Windows' && 'x86_64-pc-windows-msvc' || runner.os == 'macOS' && 'aarch64-apple-darwin' || 'x86_64-unknown-linux-gnu' }} --native
+        if: runner.os != 'Linux' && !inputs.skip_installed
+      - name: Retain numerical and installed-artifact reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-reports-${{ matrix.os }}
+          path: dist/reports/
+          if-no-files-found: warn
+  linux-installed:
+    if: '!inputs.skip_installed'
+    uses: ./.github/workflows/wheels.yml
+    with:
+      quick: true

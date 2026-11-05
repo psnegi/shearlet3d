@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "case": {
+    "dataset": "Coastguard",
+    "shape": [192, 192, 192],
+    "calibration_protocol": "repository-cached",
+    "sigma": 30,
+    "observation_seed": 0,
+    "dtype": "float64",
+    "backend": "CPU",
+    "threads": 8
+  },
+  "reference": {
+    "implementation": "GNU Octave 11.1.0 CPU",
+    "upstream_commit": "b5111438446454a9b95770c6f0da410965628409",
+    "warm_repeats": 3,
+    "warm_median_denoise_seconds": 741.0395801067352,
+    "producer_process_wall_seconds": 3903.796969914809,
+    "volume_metrics": {
+      "mse": 120.53628834588574,
+      "rmse": 10.978901964900152,
+      "frobenius_error": 29208.600597219385,
+      "psnr_db": 27.319625466887185,
+      "snr_db": 20.25684915929109
+    }
+  },
+  "native": {
+    "warm_repeats": 3,
+    "warm_median_denoise_seconds": 53.28337215,
+    "cold_denoise_seconds": 53.714148961999996,
+    "process_peak_rss_bytes": 1440755712,
+    "volume_metrics": {
+      "mse": 120.5362883458858,
+      "rmse": 10.978901964490156,
+      "frobenius_error": 29208.60059721939,
+      "psnr_db": 27.319625466887185,
+      "snr_db": 20.256849159291086
+    }
+  },
+  "comparison": {
+    "passed": true,
+    "reference_over_native_warm_median_speedup": 13.91,
+    "native_runtime_reduction_percent": 92.8,
+    "maximum_unexplained_psnr_loss_db": 0.05,
+    "intermediate_comparisons_passed": true,
+    "filtered_noise_free_reconstruction": {
+      "relative_l2_error": 5.92489463015211e-16,
+      "peak_normalized_max_error": 1.6997296816222005e-15
+    }
+  },
+  "scope": {
+    "source_volume_included": false,
+    "source_video_derived_arrays_included": false,
+    "raw_run_artifacts_included": false,
+    "note": "One matched full-volume CPU f64 case; not the complete multi-dataset study. Timings are per-denoise warm medians. The Octave producer wall time includes setup, warmup, repeated runs, and comparison exports, so it is not a single-run comparison."
+  }
+}

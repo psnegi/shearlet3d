@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: >-
+  Cite the software revision actually used and the Negi/Labate method paper.
+  This metadata is not a publication, registry, rights-clearance, or DOI claim.
+type: software
+title: "shearlet3d: native implementation of the 3-D discrete shearlet transform"
+authors:
+  - family-names: Negi
+    given-names: Pooran Singh
+repository-code: "https://github.com/psnegi/3dshearlet"
+url: "https://github.com/psnegi/3dshearlet"
+license: "MIT OR Apache-2.0"
+abstract: >-
+  Newly contributed Rust/Python code with separately tracked historical,
+  third-party, and source-derived rights. The license field covers authorized
+  new contributions only; publication is gated by licensing/provenance.toml.
+preferred-citation:
+  type: article
+  title: "3-D Discrete Shearlet Transform and Video Processing"
+  authors:
+    - family-names: Negi
+      given-names: Pooran Singh
+    - family-names: Labate
+      given-names: Demetrio
+  journal: "IEEE Transactions on Image Processing"
+  year: 2012
+  volume: 21
+  issue: 6
+  start: 2944
+  end: 2954
+  doi: "10.1109/TIP.2012.2183883"
+references:
+  - type: article
+    title: "Sparse directional image representations using the discrete shearlet transform"
+    authors:
+      - family-names: Easley
+        given-names: Glenn
+      - family-names: Labate
+        given-names: Demetrio
+      - family-names: Lim
+        given-names: Wang-Q
+    journal: "Applied and Computational Harmonic Analysis"
+    year: 2008
+    volume: 25
+    issue: 1
+    start: 25
+    end: 46
+    doi: "10.1016/j.acha.2007.09.003"
+  - type: article
+    title: "Multidimensional Directional Filter Banks and Surfacelets"
+    authors:
+      - family-names: Lu
+        given-names: Yue M.
+      - family-names: Do
+        given-names: Minh N.
+    journal: "IEEE Transactions on Image Processing"
+    year: 2007
+    volume: 16
+    issue: 4
+    start: 918
+    end: 931
+    doi: "10.1109/TIP.2007.891785"

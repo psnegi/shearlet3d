@@ -1,0 +1,103 @@
+name: Exact CUDA artifact proof
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      artifact_run_id:
+        description: Trusted completed Installed platform artifacts run ID for this exact commit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-device:
+    if: >-
+      github.repository == 'psnegi/3dshearlet' &&
+      github.event_name != 'pull_request' && github.event_name != 'pull_request_target' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
+    environment: trusted-gpu
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        platform: [linux, windows]
+        include:
+          - platform: linux
+            labels: '["self-hosted","linux","x64","cuda"]'
+            target: x86_64-unknown-linux-gnu
+          - platform: windows
+            labels: '["self-hosted","windows","x64","cuda"]'
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ fromJSON(matrix.labels) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reject unrelated or untrusted artifact runs
+        if: inputs.artifact_run_id != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {data: run} = await github.rest.actions.getWorkflowRun({...context.repo, run_id: Number('${{ inputs.artifact_run_id }}')});
+            const repo = `${context.repo.owner}/${context.repo.repo}`;
+            if (run.head_sha !== context.sha || run.repository.full_name !== repo || run.head_repository.full_name !== repo ||
+                !['push','workflow_dispatch','schedule'].includes(run.event) || run.conclusion !== 'success' ||
+                !['.github/workflows/wheels.yml','.github/workflows/release.yml'].includes(run.path)) {
+              throw new Error('Artifact run is not successful trusted same-repository release bytes for this commit');
+            }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Fetch exact build artifacts, not checkout-built binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: platform-${{ matrix.target }}-py${{ matrix.python }}
+          path: release-input
+          run-id: ${{ inputs.artifact_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Fetch already-finalized CUDA native for other Python interpreters
+        if: matrix.python != '3.12'
+        uses: actions/download-artifact@v4
+        with:
+          name: platform-${{ matrix.target }}-py3.12
+          path: native-source
+          run-id: ${{ inputs.artifact_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Select only CUDA native bytes and their original inventory
+        if: matrix.python != '3.12'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, shutil
+          root=pathlib.Path('native-source')
+          archives=list(root.rglob('*-cuda.tar.gz'))+list(root.rglob('*-cuda.zip'))
+          if len(archives)!=1: raise ValueError('One exact CUDA native archive is required')
+          archive=archives[0]
+          records=list(root.rglob(archive.name+'.inventory.json'))
+          if len(records)!=1: raise ValueError('One original CUDA native inventory is required')
+          dest=pathlib.Path('release-input/native-proof')
+          dest.mkdir(parents=True)
+          for path in (archive,records[0]): shutil.copyfile(path,dest/path.name)
+          PY
+      - name: Create isolated runtime environment
+        shell: bash
+        run: |
+          python -m venv gpu-venv
+          if [ '${{ runner.os }}' = 'Windows' ]; then
+            echo "$GITHUB_WORKSPACE/gpu-venv/Scripts" >> "$GITHUB_PATH"
+          else
+            echo "$GITHUB_WORKSPACE/gpu-venv/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Run real-device f32/f64 API/native/demo and independent band checks
+        shell: bash
+        run: |
+          python -m pip install tomli
+          python tools/release/validate_gpu.py --artifacts release-input --commit '${{ github.sha }}' --output gpu-reports/${{ matrix.target }}-py${{ matrix.python }}.json
+      - name: Retain proof bound to actual artifact SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-proof-${{ matrix.target }}-py${{ matrix.python }}
+          path: gpu-reports/
+          if-no-files-found: error
