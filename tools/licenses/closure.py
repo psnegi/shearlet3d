@@ -25,7 +25,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 ALLOWED = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib",
-           "BSL-1.0", "CC0-1.0", "Unlicense", "Unicode-3.0", "Unicode-DFS-2016",
+           "BSL-1.0", "CC0-1.0", "MIT-0", "Unlicense", "Unicode-3.0", "Unicode-DFS-2016",
            "0BSD", "Python-2.0", "PSF-2.0", "BSD-3-Clause-Open-MPI"}
 ALIASES = {"BSD": "BSD-3-Clause", "BSD License": "BSD-3-Clause",
            "MIT License": "MIT", "Apache Software License": "Apache-2.0"}

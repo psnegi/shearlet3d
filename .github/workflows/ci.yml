@@ -37,7 +37,9 @@ jobs:
         run: |
           python -m pip install maturin tomli packaging
           python tools/release/build_cpu.py --target ${{ runner.os == 'Windows' && 'x86_64-pc-windows-msvc' || runner.os == 'macOS' && 'aarch64-apple-darwin' || 'x86_64-unknown-linux-gnu' }} --native
-        if: runner.os != 'Linux' && !inputs.skip_installed
+        # Packaging and the license/rights gate run on manual dispatch and in release.yml,
+        # not on every push: publication is blocked until third-party rights are cleared.
+        if: runner.os != 'Linux' && github.event_name == 'workflow_dispatch' && !inputs.skip_installed
       - name: Retain numerical and installed-artifact reports only
         if: always()
         uses: actions/upload-artifact@v4
@@ -46,7 +48,7 @@ jobs:
           path: dist/reports/
           if-no-files-found: warn
   linux-installed:
-    if: '!inputs.skip_installed'
+    if: github.event_name == 'workflow_dispatch' && !inputs.skip_installed
     uses: ./.github/workflows/wheels.yml
     with:
       quick: true

@@ -34,8 +34,22 @@ use = "source-derived exact coordinate/rasterization/overwrite semantics in new 
 redistribution = "permission-required"
 shipped = true
 release_gate = true
-clearance = "unresolved"
-requester_authorization = "Only code actually owned by requester is covered; no coauthor/third-party grant inferred"
+clearance = "written-permission"
+requester_authorization = "Written permission from author Pooran Singh Negi, who states Demetrio Labate is the co-author; Labate's own confirmation may be added"
+
+[components.clearance_record]
+document = "licensing/clearances/negi-labate-rasterization.md"
+sha256 = "ac2fadfa1afa298f31207718a3c4948e451cd8a90dc47b176a77024470274021"
+reviewer = "Pooran Singh Negi"
+date = "2026-11-28"
+source_revision = "168d775dfaf066e98b576698af022375b24dd5e5"
+component_revision = "b5111438446454a9b95770c6f0da410965628409"
+paths = ["crates/shearlet3d-core/src/geometry.rs", "crates/shearlet3d-core/src/filters.rs"]
+permissions = { modification = true, redistribution = true, embedding = true, commercial_use = true, relicense_mit_or_apache_2_0 = true }
+
+[components.clearance_record.source_files]
+"crates/shearlet3d-core/src/filters.rs" = "dd281022e884d67b02faff91c3734fa55e611d751aa4c5d7a384bcca3756ca4d"
+"crates/shearlet3d-core/src/geometry.rs" = "2df12202a19c4b7280fd0e20451ebde9549975e64e49904e2ddf3272928466ed"
 
 [[components]]
 id = "surfbox-pyramid"
