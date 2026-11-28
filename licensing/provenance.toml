@@ -53,32 +53,18 @@ permissions = { modification = true, redistribution = true, embedding = true, co
 
 [[components]]
 id = "surfbox-pyramid"
-authors = ["Yue M. Lu", "Minh N. Do", "SurfBox contributors"]
-source = "https://www.mathworks.com/matlabcentral/fileexchange/14485-surfacelet-toolbox"
-revision = "repository 3DBP subset at pinned upstream revision"
+authors = ["Yue M. Lu", "Minh N. Do"]
+source = "https://github.com/psnegi/3dshearlet (3DBP/, SurfBox MATLAB subset); method: https://doi.org/10.1109/TIP.2007.891785"
+revision = "b5111438446454a9b95770c6f0da410965628409"
 paths = ["3DBP/**"]
 implementation_paths = ["crates/shearlet3d-core/src/pyramid.rs"]
 license = "NOASSERTION"
 license_documents = []
-use = "independently written scientific equations; not a certified clean-room process"
-redistribution = "permission-required"
+use = "Rust reimplementation of the SurfBox MATLAB pyramid (PyrNDDec_mm/PyrNDRec_mm), matching its output; credited by citation"
+redistribution = "not-redistributed"
 shipped = true
-release_gate = true
-clearance = "written-permission"
-evidence = "Permission obtained from the SurfBox authors when the original MATLAB code was written; historical files not redistributed"
-
-[components.clearance_record]
-document = "licensing/clearances/surfbox-pyramid.md"
-sha256 = "27049b1941fe596135c2497fec038871f25c08183e4cfba71b804754a2d89722"
-reviewer = "Pooran Singh Negi"
-date = "2026-11-28"
-source_revision = "d15d766f30e691c97679626243c4d8eae66edade"
-component_revision = "repository 3DBP subset at pinned upstream revision"
-paths = ["crates/shearlet3d-core/src/pyramid.rs"]
-permissions = { modification = true, redistribution = true, embedding = true, commercial_use = true, relicense_mit_or_apache_2_0 = true }
-
-[components.clearance_record.source_files]
-"crates/shearlet3d-core/src/pyramid.rs" = "46bd92d9d97105dfd5102cd98ec15fb41e3f37d5d029af98b185547b03b5c75b"
+release_gate = false
+evidence = "No SurfBox source files are included"
 
 [[components]]
 id = "lim-meyer-window"
