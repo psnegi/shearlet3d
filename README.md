@@ -1,5 +1,11 @@
 # shearlet3d
 
+[![CI](https://github.com/psnegi/shearlet3d/actions/workflows/ci.yml/badge.svg)](https://github.com/psnegi/shearlet3d/actions/workflows/ci.yml)
+![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white)
+![Rust](https://img.shields.io/badge/core-Rust-b7410e?logo=rust&logoColor=white)
+![CUDA 12](https://img.shields.io/badge/GPU-CUDA%2012-76b900?logo=nvidia&logoColor=white)
+
 A fast implementation of the **3-D discrete shearlet transform** of Negi and Labate
 ([IEEE TIP 2012](https://doi.org/10.1109/TIP.2012.2183883)) for video and volume data:
 a Rust core, a NumPy API, a command-line tool, and an optional NVIDIA GPU backend.
@@ -10,26 +16,37 @@ them. Thresholding the small ones is a strong, training-free denoiser, and the
 coefficients themselves are useful features for anything that cares about oriented
 structure in 3-D.
 
-![Frame 24 of the synthetic demo: clean, noisy, denoised, and residuals](assets/demo/frame-0024.png)
+<p align="center">
+  <img src="assets/readme/demo.gif" width="840"
+       alt="Synthetic demo video playing frame by frame: clean, noisy, and denoised">
+</p>
 
-*Synthetic 96×96×48 video, noise σ = 30 on a 0–255 scale: 18.59 dB → 31.28 dB PSNR.
-[All frames](assets/demo/comparison.gif) · [numbers](assets/demo/metrics.json)*
+<p align="center"><b>18.6 dB → 31.3 dB PSNR</b> on a synthetic 96×96×48 video with noise σ = 30
+(0–255 scale) · <a href="assets/demo/comparison.gif">with residuals</a> · <a href="assets/demo/metrics.json">numbers</a></p>
 
-Denoising one 192×192×192 volume with the default transform (348 directional bands):
-
-| Implementation | Time | |
-|---|---:|---|
-| Original MATLAB code, run in GNU Octave | 741 s | measured earlier, on an older laptop CPU |
-| This library, CPU, float64 | 4.4 s | i7-14700F |
-| This library, CPU, float32 | 2.4 s | i7-14700F |
-| This library, GPU, float32 | **0.49 s** | RTX 5060 Ti |
+<p align="center">
+  <img src="assets/readme/speed.svg" width="880"
+       alt="Denoising a 192×192×192 video: 0.49 s on the GPU, 4.4 s on the CPU (float64), 2.4 s (float32); the original MATLAB code took 741 s in Octave on an older laptop">
+</p>
 
 The float64 result matches the original code's PSNR to ten digits (see [Validation](#validation)).
 
 ## Install
 
-You need Python ≥ 3.10 and a Rust toolchain (the package is compiled on install; there
-is no PyPI wheel yet).
+**Linux, one command.** This checks for Python ≥ 3.10 and a C compiler, installs Rust if
+it is missing (it asks first), builds shearlet3d into `.venv` with GPU support when an
+NVIDIA driver is present, checks that it works, and runs the demo:
+
+```sh
+git clone https://github.com/psnegi/shearlet3d && cd shearlet3d
+./install.sh                  # --cpu to skip the GPU, --no-demo to skip the demo
+source .venv/bin/activate
+```
+
+The demo writes `results/demo/report.html` and an animated `comparison.gif`.
+
+**By hand, any platform.** You need Python ≥ 3.10 and a Rust toolchain (the package is
+compiled on install; there is no PyPI wheel yet).
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # only if you have no Rust
@@ -86,37 +103,23 @@ and the [notebook](examples/quickstart.ipynb) are runnable end to end.
 
 ## How it works
 
-```text
-                        ┌─────────────────────┐
-  volume ──────────────►│  multiscale pyramid │  band-pass split in the Fourier domain
-  [row, column, frame]  └──────────┬──────────┘
-                                   │
-        ┌──────────────────────────┼──────────────────────────┬───────────────┐
-        ▼                          ▼                          ▼               ▼
-   fine detail               middle detail              coarse detail     low-pass
-   full size                 2/3 size                   1/3 size          1/6 size
-        │                          │                          │               │
-   3 cones × 8×8             3 cones × 6×6              3 cones × 4×4         │
-   = 192 directions          = 108 directions           = 48 directions       │
-        │                          │                          │               │
-        └───── each direction: convolve the band with one 24×24×24 filter ────┤
-                                                                              ▼
-                                               348 oriented bands + 1 low-pass band
-```
+<p align="center">
+  <img src="assets/readme/transform.svg" width="880"
+       alt="The volume goes through a multiscale pyramid into fine, middle and coarse detail levels and a low-pass band; the levels get 3 cones of 8×8, 6×6 and 4×4 directions: 192 + 108 + 48 = 348 oriented bands, plus one low-pass band">
+</p>
 
-The three "cones" are the pyramids of frequency space around the row, column and frame
-axes; within each, a grid of shear parameters picks an orientation. The directional
-filters of a level sum to a delta, so **reconstruction is just adding the bands back and
-inverting the pyramid** — which is why the transform is exactly invertible.
+The pyramid splits the volume into band-pass levels in the Fourier domain. The three
+"cones" are the pyramids of frequency space around the row, column and frame axes;
+within each, a grid of shear parameters picks an orientation. The directional filters of
+a level sum to a delta, so **reconstruction is just adding the bands back and inverting
+the pyramid**, which is why the transform is exactly invertible.
 
 Denoising is the same pipeline with a threshold in the middle:
 
-```text
-  noisy ─► pyramid ─► for each direction:  c = band ∗ filter
-                                           keep c where |c| > k · σ · gain(direction)
-                                           add to the band's running sum
-        ─► inverse pyramid ─► denoised
-```
+<p align="center">
+  <img src="assets/readme/denoise.svg" width="880"
+       alt="Denoising pipeline: noisy video, pyramid, then for each of 348 directions convolve, threshold and add to the level sum, then inverse pyramid, giving the denoised video">
+</p>
 
 `gain(direction)` is the response of that filter to unit white noise; it is measured once
 per configuration and cached. `k` is 3.3 at the finest level and 3 elsewhere. Coefficients
@@ -133,10 +136,10 @@ Denoising time in seconds (calibration not included):
 
 | Volume | CPU float64 | CPU float32 | GPU float64 | GPU float32 | PSNR in → out (dB) |
 |---|---:|---:|---:|---:|---:|
-| 64³  | 0.32 | 0.17 | 0.16 | 0.033 | 18.58 → 28.22 |
-| 128³ | 2.16 | 1.34 | 1.48 | 0.20  | 18.59 → 28.45 |
-| 192³ | 4.42 | 2.42 | 2.24 | 0.49  | 18.59 → 34.81 |
-| 256³ | 12.1 | 7.04 | 5.55 | 1.32  | 18.59 → 34.86 |
+| 64³  | 0.32 | 0.17 | 0.16 | **0.033** | 18.58 → 28.22 |
+| 128³ | 2.16 | 1.34 | 1.48 | **0.20**  | 18.59 → 28.45 |
+| 192³ | 4.42 | 2.42 | 2.24 | **0.49**  | 18.59 → 34.81 |
+| 256³ | 12.1 | 7.04 | 5.55 | **1.32**  | 18.59 → 34.86 |
 
 All backends and precisions give the same PSNR to the digits shown.
 

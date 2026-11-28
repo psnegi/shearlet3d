@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270" role="img" aria-label="Denoising a 192-cubed video: shearlet3d GPU 0.49 s, CPU 4.4 s; original MATLAB code 741 s on an older laptop">
+<title>Denoising a 192-cubed video: shearlet3d GPU 0.49 s, CPU 4.4 s; original MATLAB code 741 s on an older laptop</title>
+<style>
+  .card { fill: #ffffff; stroke: #e4e4e4; }
+  .t1 { fill: #191919; } .t2 { fill: #666666; } .grid { stroke: #e4e4e4; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s0 { fill: #a3a3a3; }
+  .box { fill: #f6f8fa; stroke: #d0d7de; }
+  .k1 { stroke: #257de0; } .k2 { stroke: #f47230; } .k3 { stroke: #00b894; } .k0 { stroke: #a3a3a3; }
+  .accent { fill: #1b64be; }
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #0d1117; stroke: #30363d; }
+    .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; } .grid { stroke: #30363d; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s0 { fill: #6e6e6e; }
+    .box { fill: #161b22; stroke: #30363d; }
+    .k1 { stroke: #338ced; } .k2 { stroke: #e76624; } .k3 { stroke: #00a888; } .k0 { stroke: #6e6e6e; }
+    .accent { fill: #6aabf1; }
+  }
+
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .fade { animation: fade 0.4s ease-out both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .grow, .fade { animation: none; } }
+</style>
+<rect class="card" x="0.5" y="0.5" width="879" height="269" rx="12"/>
+<text x="32" y="56" class="t2" font-size="15">Denoise a 192×192×192 video in</text>
+<text x="30" y="122" class="accent" font-size="64" font-weight="700">0.49 s</text>
+<text x="32" y="150" class="t1" font-size="16" font-weight="600">on one consumer GPU</text>
+<text x="32" y="174" class="t2" font-size="14">4.4 s on a desktop CPU</text>
+<text x="32" y="222" class="t2" font-size="11.5">i7-14700F · RTX 5060 Ti · median of 3 warm runs</text>
+<text x="32" y="242" class="t2" font-size="11.5">* GNU Octave, measured earlier on an older laptop CPU</text>
+<line class="grid" x1="500.0" y1="66" x2="500.0" y2="222" stroke-width="1"/>
+<text x="500.0" y="240" class="t2" font-size="12" text-anchor="middle">0.1 s</text>
+<line class="grid" x1="575.0" y1="66" x2="575.0" y2="222" stroke-width="1"/>
+<text x="575.0" y="240" class="t2" font-size="12" text-anchor="middle">1 s</text>
+<line class="grid" x1="650.0" y1="66" x2="650.0" y2="222" stroke-width="1"/>
+<text x="650.0" y="240" class="t2" font-size="12" text-anchor="middle">10 s</text>
+<line class="grid" x1="725.0" y1="66" x2="725.0" y2="222" stroke-width="1"/>
+<text x="725.0" y="240" class="t2" font-size="12" text-anchor="middle">100 s</text>
+<line class="grid" x1="800.0" y1="66" x2="800.0" y2="222" stroke-width="1"/>
+<text x="800.0" y="240" class="t2" font-size="12" text-anchor="middle">1000 s</text>
+<text x="800" y="260" class="t2" font-size="11.5" text-anchor="end">time, log scale</text>
+<text x="488" y="91.5" class="t1" font-size="14" text-anchor="end">Original MATLAB code*</text>
+<path class="s0 grow" d="M500.0,78.0 H786.2 Q790.2,78.0 790.2,82.0 V92.0 Q790.2,96.0 786.2,96.0 H500.0 Z" style="animation-delay:0.00s"/>
+<text x="798.2" y="92" class="t1 fade" font-size="14" style="animation-delay:0.60s">741 s</text>
+<text x="488" y="129.5" class="t1" font-size="14" text-anchor="end">shearlet3d · CPU · float64</text>
+<path class="s1 grow" d="M500.0,116.0 H619.4 Q623.4,116.0 623.4,120.0 V130.0 Q623.4,134.0 619.4,134.0 H500.0 Z" style="animation-delay:0.15s"/>
+<text x="631.4" y="130" class="t1 fade" font-size="14" style="animation-delay:0.75s">4.4 s</text>
+<text x="488" y="167.5" class="t1" font-size="14" text-anchor="end">shearlet3d · CPU · float32</text>
+<path class="s1 grow" d="M500.0,154.0 H599.8 Q603.8,154.0 603.8,158.0 V168.0 Q603.8,172.0 599.8,172.0 H500.0 Z" style="animation-delay:0.30s"/>
+<text x="611.8" y="168" class="t1 fade" font-size="14" style="animation-delay:0.90s">2.4 s</text>
+<text x="488" y="205.5" class="t1" font-size="14" text-anchor="end">shearlet3d · GPU · float32</text>
+<path class="s1 grow" d="M500.0,192.0 H547.6 Q551.6,192.0 551.6,196.0 V206.0 Q551.6,210.0 547.6,210.0 H500.0 Z" style="animation-delay:0.45s"/>
+<text x="559.6" y="206" class="t1 fade" font-size="14" font-weight="700" style="animation-delay:1.05s">0.49 s</text>
+</svg>
