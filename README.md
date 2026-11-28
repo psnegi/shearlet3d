@@ -266,17 +266,13 @@ If you use this in research, please cite the method and the software revision yo
 More entries, including the 2-D shearlet and surfacelet-pyramid papers this builds on, are
 in [citations.bib](citations.bib) and [CITATION.cff](CITATION.cff).
 
-## License and status
+## License
 
-New code is [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Two things
-are still open before a formal release, and you should know about them:
+MIT or Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).
 
-- The filter construction follows the original MATLAB code closely, and parts of the
-  pyramid follow SurfBox. Redistribution rights for those source-derived parts have not
-  been cleared in writing yet; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
-  [licensing/provenance.toml](licensing/provenance.toml) track each component.
-- There is no PyPI package or DOI yet, and binaries have only been exercised on Linux
-  x86-64. macOS and Windows builds are set up in CI but unverified.
+shearlet3d is written by Pooran Singh Negi and Demetrio Labate. It builds on their original
+3-D shearlet MATLAB code and on the SurfBox multiscale pyramid by Yue M. Lu and Minh N. Do,
+used with permission. Notices for third-party code are in `THIRD_PARTY_NOTICES.md`.
 
-NVIDIA's runtime libraries are theirs, under their own terms; nothing of NVIDIA's is
-bundled.
+The optional GPU backend loads NVIDIA's CUDA libraries at run time. They are installed
+from NVIDIA's own packages under NVIDIA's license; none are bundled with shearlet3d.

@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Native multidimensional pyramids and directional 3D shearlets for scientific volumes"
 readme = "README.md"
 requires-python = ">=3.10"
+authors = [{ name = "Pooran Singh Negi" }, { name = "Demetrio Labate" }]
 license = "MIT OR Apache-2.0"
 license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY_NOTICES.md", "licensing/notices/*"]
 dependencies = ["numpy>=1.23.5"]

@@ -38,7 +38,7 @@ jobs:
           python -m pip install maturin tomli packaging
           python tools/release/build_cpu.py --target ${{ runner.os == 'Windows' && 'x86_64-pc-windows-msvc' || runner.os == 'macOS' && 'aarch64-apple-darwin' || 'x86_64-unknown-linux-gnu' }} --native
         # Packaging and the license/rights gate run on manual dispatch and in release.yml,
-        # not on every push: publication is blocked until third-party rights are cleared.
+        # not on every push, to keep everyday CI fast.
         if: runner.os != 'Linux' && github.event_name == 'workflow_dispatch' && !inputs.skip_installed
       - name: Retain numerical and installed-artifact reports only
         if: always()

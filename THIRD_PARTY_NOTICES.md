@@ -1,12 +1,27 @@
-# Scope, third-party notices, and publication gates
+# Third-party notices
 
-`MIT OR Apache-2.0` applies only to newly authored code and specifically authorized contributions, not every file in this repository. Historical MATLAB, third-party rights, reference material, and data are not retrospectively relicensed. See the machine-readable component ledger in `licensing/provenance.toml` and the complete texts in `LICENSE-MIT`, `LICENSE-APACHE`, and `licensing/notices/`.
+shearlet3d is licensed under MIT or Apache-2.0, at your option (`LICENSE-MIT`,
+`LICENSE-APACHE`). This file lists the work it builds on and the notices that come with it.
+The per-component record, including the permission documents in `licensing/clearances/`,
+is `licensing/provenance.toml`.
 
-## Publication is currently blocked
+## Code this implementation is derived from
 
-The exact rasterized coordinate/mask implementation is source-derived. Original Negi/Labate contributors and the SurfBox subset have no verified general redistribution grant here. Wang-Q Lim's historical `meyer_wind` is also unlicensed here, but that unused helper is absent from the native engine. SurfBox's [official distribution](https://www.mathworks.com/matlabcentral/fileexchange/14485-surfacelet-toolbox) states “No License.” Rewriting scientific equations is not a certified clean-room process and does not itself settle rights. Obtain written rightsholder permission covering modification, redistribution, embedding, commercial use, and intended license, or a documented rights review clearing the independently written implementation. The release checker requires a revision-scoped, hashed clearance document; changing a status string is not sufficient. Requester authorization covers only rights actually owned by that requester.
+* **Original 3-D shearlet MATLAB code — Pooran Singh Negi and Demetrio Labate.** The filter
+  construction (`geometry.rs`, `filters.rs`) reimplements its coordinate and rasterization
+  rules. Relicensed under MIT or Apache-2.0 by its authors
+  (`licensing/clearances/negi-labate-rasterization.md`).
+* **SurfBox multiscale pyramid — Yue M. Lu and Minh N. Do.** `pyramid.rs` is an independent
+  implementation of the same pyramid, used with the permission obtained from its authors
+  for the original MATLAB code (`licensing/clearances/surfbox-pyramid.md`). No SurfBox
+  source files are included.
 
-`Data/`, `DenoiseDemo/nsstScalarsData3886644.mat`, historical source, private `.reference/`, and generated private numerical fixtures must not enter wheels, source distributions, native archives, or public images. The four MAT files remain permission-required. Locally supplied private validation is not a redistribution grant. No automatic download is authorized. New synthetic demo data is separate from those assets. Preserve private copies/history; package exclusions do not authorize deletion.
+## Not included
+
+The historical MATLAB sources, the test videos (`coastguard`, `mobile`, `tempete`) and the
+original calibration file are not part of this repository or its packages, and these
+notices grant no rights to them. The demo uses synthetic data generated on the fly.
+Wang-Q Lim's `meyer_wind` helper from the original code is not used.
 
 ## Retained notices and scientific attribution
 

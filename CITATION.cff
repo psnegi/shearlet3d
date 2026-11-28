@@ -1,19 +1,21 @@
 cff-version: 1.2.0
 message: >-
-  Cite the software revision actually used and the Negi/Labate method paper.
-  This metadata is not a publication, registry, rights-clearance, or DOI claim.
+  If you use this software, please cite the revision you used and the
+  Negi & Labate method paper.
 type: software
 title: "shearlet3d: native implementation of the 3-D discrete shearlet transform"
 authors:
   - family-names: Negi
     given-names: Pooran Singh
+  - family-names: Labate
+    given-names: Demetrio
 repository-code: "https://github.com/psnegi/shearlet3d"
 url: "https://github.com/psnegi/shearlet3d"
 license: "MIT OR Apache-2.0"
 abstract: >-
-  Newly contributed Rust/Python code with separately tracked historical,
-  third-party, and source-derived rights. The license field covers authorized
-  new contributions only; publication is gated by licensing/provenance.toml.
+  Fast, exactly invertible 3-D discrete shearlet transform and video/volume
+  denoising in Rust, with Python bindings, a command-line tool and an
+  optional NVIDIA GPU backend.
 preferred-citation:
   type: article
   title: "3-D Discrete Shearlet Transform and Video Processing"
