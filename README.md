@@ -119,8 +119,8 @@ python examples/real_clip.py                    # add --backend cuda:0 for the G
 ```
 
 <p align="center">
-  <img src="assets/readme/swan.svg" width="880"
-       alt="One frame of real footage of a black swan behind a wire fence: clean, noisy (PSNR 18.6 dB), and denoised (PSNR 25.9 dB)">
+  <img src="assets/readme/swan.webp" width="880"
+       alt="Real footage of a black swan behind a wire fence, playing frame by frame: clean, noisy (PSNR 18.6 dB), and denoised (PSNR 25.9 dB)">
 </p>
 
 The clip is "Black swan (Cygnus atratus)" by The Nature Box on Wikimedia Commons,

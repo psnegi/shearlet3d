@@ -25,7 +25,7 @@ Wang-Q Lim's `meyer_wind` helper from the original code is not used.
 
 ## Test clip
 
-`assets/clips/black-swan.npz` and the figure made from it (`assets/readme/swan.svg`) are
+`assets/clips/black-swan.npz` and the animation made from it (`assets/readme/swan.webp`) are
 adapted from "Black swan (Cygnus atratus)" by The Nature Box,
 <https://commons.wikimedia.org/wiki/File:Black_swan_(Cygnus_atratus).webm>, licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): 48 frames, scaled down and

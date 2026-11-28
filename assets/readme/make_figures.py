@@ -249,42 +249,42 @@ def demo_gif(path: Path, frame_ms: int = 100, scale: int = 1) -> None:
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=frame_ms, loop=0, optimize=True)
 
 
-def swan() -> str:
-    """Real footage: one frame of the black swan clip, clean / noisy / denoised (CPU float64, seed 0)."""
+def swan_animation(path: Path, frame_ms: int = 80) -> None:
+    """Real footage, all 48 frames: clean / noisy / denoised side by side, as an animated WebP.
+
+    WebP rather than GIF: the noisy panel does not compress, and GIF would be ~4 MB.
+    The clip and this animation are CC BY-SA 4.0 (see assets/clips/README.md).
+    """
     import numpy as np
     import shearlet3d as sh
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageFont
     clean = np.load(ROOT / "assets/clips/black-swan.npz")["X"].astype(np.float64)
     noisy = clean + 30.0 * np.random.default_rng(0).standard_normal(clean.shape)
     denoised = sh.denoise(noisy, sigma=30.0)
     psnr_in, psnr_out = sh.psnr(clean, noisy, data_range=255), sh.psnr(clean, denoised, data_range=255)
-    frame = 23
-
-    def uri(volume) -> str:
-        buf = io.BytesIO()
-        Image.fromarray(np.clip(volume[:, :, frame], 0, 255).round().astype(np.uint8)).save(buf, "PNG", optimize=True)
-        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
-
-    W, H, w, h, gap, x0, y0 = 880, 262, 264, 148.5, 16, 28, 44
-    out = []
-    panels = [("clean", None, clean, "t2"), ("noisy", psnr_in, noisy, "t2"), ("denoised", psnr_out, denoised, "accent")]
-    for i, (name, psnr, volume, cls) in enumerate(panels):
-        x = x0 + i * (w + gap)
-        out.append(f'<text x="{x}" y="{y0 - 12}" class="t1" font-size="14" font-weight="600">{name}</text>')
-        if psnr is not None:
-            weight = ' font-weight="700"' if cls == "accent" else ""
-            out.append(f'<text x="{x + w}" y="{y0 - 12}" class="{cls}" font-size="14"{weight} text-anchor="end">PSNR {psnr:.1f} dB</text>')
-        out.append(f'<image x="{x}" y="{y0}" width="{w}" height="{h}" href="{uri(volume)}"/>')
-    out.append(f'<text x="{x0}" y="{H - 44}" class="t2" font-size="12">Real footage: 144×256×48 greyscale frames, noise σ = 30 added, frame {frame + 1} shown. '
-               f'The fence wires and feather edges survive.</text>')
-    out.append(f'<text x="{x0}" y="{H - 24}" class="t2" font-size="11.5">Video: “Black swan (Cygnus atratus)” by The Nature Box, '
-               f'Wikimedia Commons, CC BY-SA 4.0 (cropped, scaled, greyscale)</text>')
-    return svg(W, H, f"Real footage of a black swan behind a wire fence: noisy {psnr_in:.1f} dB, denoised {psnr_out:.1f} dB",
-               "\n".join(out) + "\n")
+    rows, cols, frames = clean.shape
+    gap, top = 8, 22
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 13)
+    except OSError:
+        font = ImageFont.load_default()
+    labels = ["clean", f"noisy  {psnr_in:.1f} dB", f"denoised  {psnr_out:.1f} dB"]
+    images = []
+    for t in range(frames):
+        canvas = Image.new("L", (3 * cols + 2 * gap, rows + top), 24)
+        draw = ImageDraw.Draw(canvas)
+        for i, (volume, label) in enumerate(zip((clean, noisy, denoised), labels)):
+            x = i * (cols + gap)
+            canvas.paste(Image.fromarray(np.clip(volume[:, :, t], 0, 255).round().astype(np.uint8)), (x, top))
+            draw.text((x + 2, 4), label, fill=235, font=font)
+        images.append(canvas)
+    images[0].save(path, save_all=True, append_images=images[1:], duration=frame_ms, loop=0, quality=75, method=6)
 
 
 if __name__ == "__main__":
-    for name, make in [("speed", speed), ("transform", transform), ("denoise", denoise), ("swan", swan)]:
+    swan_animation(HERE / "swan.webp")
+    print(f"wrote {HERE / 'swan.webp'}")
+    for name, make in [("speed", speed), ("transform", transform), ("denoise", denoise)]:
         (HERE / f"{name}.svg").write_text(make())
         print(f"wrote {HERE / name}.svg")
     demo_gif(HERE / "demo.gif")
