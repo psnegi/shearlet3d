@@ -271,8 +271,8 @@ in [citations.bib](citations.bib) and [CITATION.cff](CITATION.cff).
 MIT or Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).
 
 shearlet3d is written by Pooran Singh Negi and Demetrio Labate. It builds on their original
-3-D shearlet MATLAB code and on the SurfBox multiscale pyramid by Yue M. Lu and Minh N. Do,
-used with permission. Notices for third-party code are in `THIRD_PARTY_NOTICES.md`.
+3-D shearlet MATLAB code and on the SurfBox multiscale pyramid by Yue M. Lu and Minh N. Do.
+Notices for third-party code are in `THIRD_PARTY_NOTICES.md`.
 
 The optional GPU backend loads NVIDIA's CUDA libraries at run time. They are installed
 from NVIDIA's own packages under NVIDIA's license; none are bundled with shearlet3d.

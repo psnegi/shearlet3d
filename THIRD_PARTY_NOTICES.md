@@ -11,10 +11,10 @@ is `licensing/provenance.toml`.
   construction (`geometry.rs`, `filters.rs`) reimplements its coordinate and rasterization
   rules. Relicensed under MIT or Apache-2.0 by its authors
   (`licensing/clearances/negi-labate-rasterization.md`).
-* **SurfBox multiscale pyramid — Yue M. Lu and Minh N. Do.** `pyramid.rs` is an independent
-  implementation of the same pyramid, used with the permission obtained from its authors
-  for the original MATLAB code (`licensing/clearances/surfbox-pyramid.md`). No SurfBox
-  source files are included.
+* **SurfBox multiscale pyramid — Yue M. Lu and Minh N. Do.** `pyramid.rs` is a Rust
+  reimplementation of the SurfBox MATLAB pyramid used by the original code
+  ([2007 paper](https://doi.org/10.1109/TIP.2007.891785)). No SurfBox source files are
+  included.
 
 ## Not included
 
