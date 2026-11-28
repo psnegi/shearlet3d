@@ -16,8 +16,8 @@ extension-module = ["pyo3/extension-module"]
 cuda = ["shearlet3d-core/cuda", "shearlet3d-cli/cuda"]
 
 [dependencies]
-shearlet3d-core = { path = "../shearlet3d-core" }
-shearlet3d-cli = { path = "../shearlet3d-cli" }
+shearlet3d-core = { version = "0.1.0", path = "../shearlet3d-core" }
+shearlet3d-cli = { version = "0.1.0", path = "../shearlet3d-cli" }
 ndarray.workspace = true
 num-complex.workspace = true
 num-traits.workspace = true

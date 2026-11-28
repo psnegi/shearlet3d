@@ -5,7 +5,7 @@ resolver = "3"
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/psnegi/shearlet3d"
 
@@ -23,7 +23,7 @@ sha2 = "0.10"
 rand = "0.9"
 rand_chacha = "0.9"
 rand_distr = "0.5"
-ndarray-npy = "0.10"
+ndarray-npy = "0.11"
 clap = { version = "4.5", features = ["derive"] }
 matfile = { version = "0.5", default-features = false }
 tiff = "0.11"

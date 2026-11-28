@@ -332,14 +332,21 @@ impl<R: Read + Seek> NpzReader<R> {
             archive: ZipArchive::new(reader).map_err(serial)?,
         })
     }
-    pub fn names(&self) -> Vec<String> {
+    pub fn names(&self) -> Result<Vec<String>> {
         self.archive
             .file_names()
-            .map(|name| name.strip_suffix(".npy").unwrap_or(name).to_owned())
+            .map(|name| {
+                let name = name.map_err(serial)?;
+                Ok(name.strip_suffix(".npy").unwrap_or(&name).to_owned())
+            })
             .collect()
     }
     fn member(&mut self, key: &str) -> Result<zip::read::ZipFile<'_, R>> {
-        let name = if self.archive.file_names().any(|name| name == key) {
+        let exact = self
+            .archive
+            .file_names()
+            .any(|name| name.is_ok_and(|name| name == key));
+        let name = if exact {
             key.to_owned()
         } else {
             format!("{key}.npy")

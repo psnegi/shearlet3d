@@ -1111,7 +1111,7 @@ fn validate_case<T: Real + ReadableElement + WritableElement>(a: ValidateCase) -
     }
     let io_start = Instant::now();
     let mut reader = NpzReader::new(File::open(&a.input)?)?;
-    let names = reader.names();
+    let names = reader.names()?;
     let provenance = if names.iter().any(|n| n == "metadata_json") {
         let bytes: Array1<u8> = reader.read_array("metadata_json", None)?;
         serde_json::from_slice::<Value>(

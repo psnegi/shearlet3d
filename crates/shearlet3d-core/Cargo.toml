@@ -26,7 +26,7 @@ rand.workspace = true
 rand_chacha.workspace = true
 rand_distr.workspace = true
 ndarray-npy.workspace = true
-zip = { version = "6", default-features = false, features = ["deflate"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 
 # NVIDIA ships CUDA for x86-64 Linux/Windows only. Libraries are opened at run
 # time on explicit `cuda:N` use, so no SDK is needed to build or to run on CPU.

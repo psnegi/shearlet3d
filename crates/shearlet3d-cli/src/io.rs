@@ -100,7 +100,7 @@ fn read_numpy(path: &Path, key: &str, npz: bool) -> Result<VolumeData> {
         Some(NpyReader::new(BufReader::new(File::open(path)?))?)
     };
     let info = if let Some(reader) = archive.as_mut() {
-        let names = reader.names();
+        let names = reader.names()?;
         if !names
             .iter()
             .any(|n| n == key.strip_suffix(".npy").unwrap_or(key))
