@@ -16,3 +16,7 @@ __pycache__/
 /Data/
 /DenoiseDemo/
 /upstream/
+
+# Extension module left in the source tree by `pip install -e .` / `maturin develop`.
+/python/shearlet3d/*.so
+/python/shearlet3d/*.pyd

@@ -11,7 +11,7 @@ publication_status = "blocked"
 [[components]]
 id = "new-native-code"
 authors = ["Authors of newly contributed Rust/Python/CUDA code"]
-source = "https://github.com/psnegi/3dshearlet"
+source = "https://github.com/psnegi/shearlet3d"
 revision = "new contributions; release commit recorded in artifact inventory"
 paths = ["crates/**", "python/**", "tools/**", ".github/**"]
 license = "MIT OR Apache-2.0"
