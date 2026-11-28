@@ -29,7 +29,8 @@ use std::{
 #[command(
     name = "shearlet3d",
     version,
-    about = "Finite-filter 3D shearlets: native numerical and scientific workflows"
+    about = "3-D shearlet transform and video/volume denoising",
+    after_help = "Try it:  shearlet3d demo --output results/demo\nHelp on one command:  shearlet3d <COMMAND> --help"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -37,51 +38,75 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Command {
+    /// Show the shape, type and metadata of a volume or coefficient file
     Inspect(Input),
+    /// Compute all shearlet coefficients of a volume and save them (.npz)
     Transform(Transform),
+    /// Rebuild a volume from saved coefficients
     Inverse(Inverse),
+    /// Measure and save the per-band noise gains used for denoising
     Calibrate(Calibrate),
+    /// Denoise a video or volume by shearlet thresholding
     Denoise(Denoise),
+    /// Denoise a built-in synthetic video and write a visual report
     Demo(Demo),
+    /// Time denoising on a volume, optionally scoring it against a clean reference
     Benchmark(Benchmark),
+    /// Build PNG/GIF/HTML comparison figures from saved volumes
     Report(Report),
+    /// Report the CPU, memory and GPU/CUDA setup shearlet3d sees
     Diagnostics(Diagnostics),
     #[command(hide = true)]
     ValidateCase(ValidateCase),
 }
 #[derive(Args, Clone, Default)]
 struct PlanArgs {
+    /// Number of detail levels (default 3)
     #[arg(long)]
     levels: Option<usize>,
+    /// Directions per cone for each level, finest first, e.g. 8,6,4 or 8x8,6x6,4x4 (default)
     #[arg(long)]
     directions: Option<String>,
+    /// Directional filter support per level, e.g. 24 (default)
     #[arg(long)]
     filter_size: Option<String>,
+    /// Directional filter construction: weighted (default), inclusive or characteristic
     #[arg(long)]
     filter_kind: Option<String>,
+    /// Pyramid downsampling mode (default 1.5, as in the original code)
     #[arg(long)]
     pyramid_mode: Option<f64>,
+    /// Where to compute: cpu (default) or cuda:0
     #[arg(long)]
     backend: Option<String>,
+    /// Floating-point precision: f64 (default) or f32
     #[arg(long, alias = "dtype")]
     precision: Option<String>,
+    /// Number of CPU threads (default: all, up to 16)
     #[arg(long)]
     threads: Option<usize>,
+    /// Cap on host memory use, in bytes
     #[arg(long)]
     memory_limit_bytes: Option<usize>,
+    /// Cap on GPU memory use, in bytes
     #[arg(long)]
     gpu_memory_limit_bytes: Option<usize>,
+    /// Extra directory to search for CUDA libraries (repeatable)
     #[arg(long)]
     cuda_library_path: Vec<PathBuf>,
 }
 #[derive(Args, Clone)]
 struct Input {
+    /// Input file (same as the positional INPUT)
     #[arg(short, long, conflicts_with = "positional_input")]
     input: Option<PathBuf>,
+    /// Volume [row, column, frame]: .npy, .npz, .mat, .tif, or a video file if FFmpeg is installed
     #[arg(index = 1, value_name = "INPUT", required_unless_present = "input")]
     positional_input: Option<PathBuf>,
+    /// Array name inside .npz or .mat files
     #[arg(long, default_value = "X")]
     key: String,
+    /// Colour input: "error" refuses it, "luma" converts it to grey
     #[arg(long, default_value = "error")]
     rgb: String,
 }
@@ -146,47 +171,70 @@ struct Calibrate {
 struct Denoise {
     #[command(flatten)]
     input: Input,
+    /// Where to write the denoised volume (.npy); metadata goes to <OUTPUT>.json
     #[arg(short, long)]
     output: PathBuf,
+    /// Noise standard deviation in data units (e.g. 30 for 0-255 data); estimated if omitted
     #[arg(long)]
     sigma: Option<f64>,
+    /// Threshold multipliers k per level, finest first (default 3.3,3,3)
     #[arg(long)]
     multipliers: Option<String>,
+    /// Calibration file from `shearlet3d calibrate` (default: computed once and cached)
     #[arg(long)]
     calibration: Option<PathBuf>,
+    /// Clean version of the input; if given, PSNR/SNR are reported
     #[arg(long)]
     reference: Option<PathBuf>,
+    /// Peak value used for PSNR
     #[arg(long, default_value_t = 255.0)]
     data_range: f64,
+    /// Seed for the calibration noise
     #[arg(long, default_value_t = 0)]
     calibration_seed: u64,
+    /// Recompute the calibration instead of using the cache
     #[arg(long)]
     recalibrate: bool,
     #[command(flatten)]
     plan: PlanArgs,
+    /// Replace existing output files
     #[arg(long)]
     overwrite: bool,
+    /// Print the full metadata as JSON instead of a short summary
+    #[arg(long)]
+    json: bool,
 }
 #[derive(Args)]
 struct Demo {
+    /// Directory for the report, GIF, arrays and metrics.json
     #[arg(short, long)]
     output: PathBuf,
+    /// Size of the synthetic video: rows,columns,frames
     #[arg(long, default_value = "96,96,48")]
     shape: String,
+    /// Noise standard deviation on the 0-255 scale
     #[arg(long, default_value_t = 30.0)]
     sigma: f64,
+    /// Seed for the added noise
     #[arg(long, default_value_t = 0)]
     seed: u64,
+    /// Seed for the calibration noise
     #[arg(long, default_value_t = 0)]
     calibration_seed: u64,
+    /// Recompute the calibration instead of using the cache
     #[arg(long)]
     recalibrate: bool,
+    /// Threshold multipliers k per level, finest first (default 3.3,3,3)
     #[arg(long)]
     multipliers: Option<String>,
     #[command(flatten)]
     plan: PlanArgs,
+    /// Replace existing output files
     #[arg(long)]
     overwrite: bool,
+    /// Print the full metrics as JSON instead of a short summary
+    #[arg(long)]
+    json: bool,
 }
 #[derive(Args)]
 struct Benchmark {
@@ -685,7 +733,43 @@ fn denoise_command<T: Real + ReadableElement + WritableElement>(a: Denoise) -> R
     let metadata = json!({"transform":plan.metadata(),"source":v.metadata,"sigma":sigma.to_f64(),"sigma_origin":if a.sigma.is_some(){"supplied"}else{"native sym4 MAD"},"multipliers":mult.iter().map(|v|v.to_f64()).collect::<Vec<_>>(),"calibration":origin,"reference":a.reference,"quality":quality,"metrics_note":if a.reference.is_some(){"raw floating output compared with supplied clean reference"}else{"PSNR/SNR omitted: no clean --reference supplied"},"output_dtype":T::DTYPE,"axis_order":["row","column","frame"]});
     io::write_npy(&a.output, &out, a.overwrite)?;
     io::write_json(&side, &metadata, a.overwrite)?;
-    print_json(&metadata)
+    if a.json {
+        return print_json(&metadata);
+    }
+    println!(
+        "shearlet3d denoise: {} ({}), σ = {}, {} {}",
+        a.input.path()?.display(),
+        shape_text(&v.data.shape()),
+        match a.sigma {
+            Some(s) => format!("{s} (supplied)"),
+            None => format!("{:.2} (estimated)", sigma.to_f64().unwrap_or(f64::NAN)),
+        },
+        a.plan.backend.as_deref().unwrap_or("cpu"),
+        T::DTYPE
+    );
+    if let (Some(q), Some(r)) = (&quality, &a.reference) {
+        println!(
+            "  PSNR      {} against {}",
+            psnr_text(&q["volume"]),
+            r.display()
+        );
+    }
+    println!("  output    {}", a.output.display());
+    println!("  metadata  {}  (print it with --json)", side.display());
+    Ok(())
+}
+fn shape_text(shape: &[usize]) -> String {
+    shape
+        .iter()
+        .map(|n| n.to_string())
+        .collect::<Vec<_>>()
+        .join("×")
+}
+fn psnr_text(metrics: &Value) -> String {
+    match metrics["psnr"].as_f64() {
+        Some(v) => format!("{v:.2} dB"),
+        None => metrics["psnr"].to_string(),
+    }
 }
 fn demo_command<T: Real + ReadableElement + WritableElement>(a: Demo) -> Result<()> {
     let shape = parse_shape(&a.shape)?;
@@ -762,7 +846,26 @@ fn demo_command<T: Real + ReadableElement + WritableElement>(a: Demo) -> Result<
         None,
         a.overwrite,
     )?;
-    print_json(&metrics)
+    if a.json {
+        return print_json(&metrics);
+    }
+    let dir = a.output.display();
+    println!(
+        "shearlet3d demo: {} synthetic video, noise σ = {}, {} {}",
+        shape_text(&shape),
+        a.sigma,
+        a.plan.backend.as_deref().unwrap_or("cpu"),
+        T::DTYPE
+    );
+    println!(
+        "  PSNR      {} → {}",
+        psnr_text(&metrics["noisy"]["volume"]),
+        psnr_text(&metrics["denoised"]["volume"])
+    );
+    println!("  time      {compute:.2} s denoising ({prepared:.2} s plan + calibration)");
+    println!("  report    {dir}/report.html   animation: {dir}/comparison.gif");
+    println!("  metrics   {dir}/metrics.json  (print it with --json)");
+    Ok(())
 }
 fn check_directory_outputs(dir: &Path, names: &[&str], overwrite: bool) -> Result<()> {
     if dir.exists() && !dir.is_dir() {
