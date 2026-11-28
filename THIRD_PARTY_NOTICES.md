@@ -23,6 +23,15 @@ original calibration file are not part of this repository or its packages, and t
 notices grant no rights to them. The demo uses synthetic data generated on the fly.
 Wang-Q Lim's `meyer_wind` helper from the original code is not used.
 
+## Test clip
+
+`assets/clips/black-swan.npz` and the figure made from it (`assets/readme/swan.svg`) are
+adapted from "Black swan (Cygnus atratus)" by The Nature Box,
+<https://commons.wikimedia.org/wiki/File:Black_swan_(Cygnus_atratus).webm>, licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): 48 frames, scaled down and
+converted to greyscale. These adaptations are also CC BY-SA 4.0. They are kept in the
+repository only and are not part of the Python package. Details: `assets/clips/README.md`.
+
 ## Retained notices and scientific attribution
 
 * **CONVNFFT 1.7.0 — Bruno Luong (2009)**: full [BSD-style license](licensing/notices/CONVNFFT-1.7.0-LICENSE.txt), recovered from the [versioned distribution](https://addons.mathworks.com/downloads/e5/e564ead7-4a80-11e4-9553-005056977bd0/1.7.0/license.txt). Its FOGALE nanotech and contributor non-endorsement clause is retained. The convolution implementation preserves FFT-convolution/cropping semantics; the historical MEX binaries are not shipped.

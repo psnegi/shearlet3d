@@ -94,10 +94,12 @@ band = coefficients.detail(cone=0, level=0, l2=3, l1=2)     # one oriented band
 restored = plan.inverse(coefficients)                        # equals volume to ~1e-13
 ```
 
-From the shell, on `.npy`, `.npz`, `.mat` (v5) or multipage TIFF:
+From the shell, on `.npy`, `.npz`, `.mat` (v5), multipage TIFF, or a video file
+(`.mp4`, `.avi`, `.mov`, `.mkv`, `.webm`; needs FFmpeg, and `--rgb luma` converts colour to grey):
 
 ```sh
 shearlet3d denoise noisy.npy --sigma 30 --output clean.npy --backend cuda:0 --precision f32
+shearlet3d denoise my_clip.mp4 --rgb luma --output clean.npy
 shearlet3d transform volume.npy --output coefficients.npz
 shearlet3d inverse coefficients.npz --output volume.npy
 ```
@@ -105,6 +107,24 @@ shearlet3d inverse coefficients.npz --output volume.npy
 Each command prints a short summary; add `--json` for the full metadata, which is also
 saved next to the output. `shearlet3d <command> --help` lists every option. [examples/quickstart.py](examples/quickstart.py)
 and the [notebook](examples/quickstart.ipynb) are runnable end to end.
+
+### Real footage
+
+The demo video is synthetic so that every install gives the same numbers. To see the
+denoiser on real camera footage, the repository includes 48 frames of an openly licensed
+clip, and one script adds noise, denoises it, and writes a GIF/HTML report:
+
+```sh
+python examples/real_clip.py                    # add --backend cuda:0 for the GPU (0.12 s)
+```
+
+<p align="center">
+  <img src="assets/readme/swan.svg" width="880"
+       alt="One frame of real footage of a black swan behind a wire fence: clean, noisy (PSNR 18.6 dB), and denoised (PSNR 25.9 dB)">
+</p>
+
+The clip is "Black swan (Cygnus atratus)" by The Nature Box on Wikimedia Commons,
+CC BY-SA 4.0; details and the exact steps used to cut it are in `assets/clips/README.md`.
 
 ## How it works
 
