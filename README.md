@@ -73,18 +73,22 @@ same `shearlet3d` binary.
 import numpy as np
 import shearlet3d as sh
 
-video = np.load("noisy.npy")                 # shape [row, column, frame], any size
+# Any [row, column, frame] array works, e.g. video = np.load("my_video.npy").
+video = 128 + 30 * np.random.default_rng(0).standard_normal((96, 96, 48))
 
 # One call. sigma is in the units of your data; leave it out to have it estimated.
 clean = sh.denoise(video, sigma=30)
-clean = sh.denoise(video, sigma=30, backend="cuda:0", dtype="float32")   # GPU
 
 # Reuse a plan when you process many volumes of the same shape.
-plan = sh.Plan(video.shape, backend="cuda:0", dtype="float32")
+plan = sh.Plan(video.shape)
 clean = plan.denoise(video, sigma=30)
 
+# On an NVIDIA GPU, add backend="cuda:0" (float32 is fastest):
+# clean = sh.denoise(video, sigma=30, backend="cuda:0", dtype="float32")
+
 # The transform itself. Mind the size: see "Memory" below.
-plan = sh.Plan((64, 64, 64))
+volume = video[:64, :64, :32]
+plan = sh.Plan(volume.shape)
 coefficients = plan.forward(volume)
 band = coefficients.detail(cone=0, level=0, l2=3, l1=2)     # one oriented band
 restored = plan.inverse(coefficients)                        # equals volume to ~1e-13
@@ -98,7 +102,8 @@ shearlet3d transform volume.npy --output coefficients.npz
 shearlet3d inverse coefficients.npz --output volume.npy
 ```
 
-`shearlet3d <command> --help` lists every option. [examples/quickstart.py](examples/quickstart.py)
+Each command prints a short summary; add `--json` for the full metadata, which is also
+saved next to the output. `shearlet3d <command> --help` lists every option. [examples/quickstart.py](examples/quickstart.py)
 and the [notebook](examples/quickstart.ipynb) are runnable end to end.
 
 ## How it works
