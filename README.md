@@ -20,7 +20,6 @@ Denoising one 192×192×192 volume with the default transform (348 directional b
 | Implementation | Time | |
 |---|---:|---|
 | Original MATLAB code, run in GNU Octave | 741 s | measured earlier, on an older laptop CPU |
-| This library before the current optimisation | 39.1 s | i7-14700F |
 | This library, CPU, float64 | 4.4 s | i7-14700F |
 | This library, CPU, float32 | 2.4 s | i7-14700F |
 | This library, GPU, float32 | **0.49 s** | RTX 5060 Ti |
