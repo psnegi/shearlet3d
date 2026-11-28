@@ -24,12 +24,12 @@ fn export_filters(output: &Path) -> Result<(), Box<dyn Error>> {
         // single archive contains exactly one cast, not a second construction.
         let masks = normalized_masks(support, [directions, directions], kind)?;
         for cone in 0..3 {
-            let mut double = NpzWriter::new(File::create(output.join(format!(
-                "{name}_double_c{cone}_l{level}.npz"
-            )))?);
-            let mut single = NpzWriter::new(File::create(output.join(format!(
-                "{name}_single_c{cone}_l{level}.npz"
-            )))?);
+            let mut double = NpzWriter::new(File::create(
+                output.join(format!("{name}_double_c{cone}_l{level}.npz")),
+            )?);
+            let mut single = NpzWriter::new(File::create(
+                output.join(format!("{name}_single_c{cone}_l{level}.npz")),
+            )?);
             for mask in masks.masks.iter().filter(|mask| mask.cone == cone) {
                 let kernel = source_spatial_kernel(mask.data.view(), &mut fft)?;
                 let kernel_key = format!("kernel_{}_{}", mask.l2, mask.l1);
@@ -60,15 +60,18 @@ fn export_geometry(output: &Path) -> Result<(), Box<dyn Error>> {
     for support in [8, 24, 25] {
         let cones = generate_pyramid_sections(support)?;
         for (cone, coordinates) in cones.iter().enumerate() {
-            let mut archive = NpzWriter::new(File::create(output.join(format!(
-                "geometry_n{support}_c{cone}.npz"
-            )))?);
+            let mut archive = NpzWriter::new(File::create(
+                output.join(format!("geometry_n{support}_c{cone}.npz")),
+            )?);
             // Fixed-width integers make archives portable across pointer widths.
             // All coordinate values are zero-based, in final swapped cone order.
             archive.add_array("x", &coordinates.x.mapv(|value| value as u64))?;
             archive.add_array("y", &coordinates.y.mapv(|value| value as u64))?;
             archive.add_array("z", &coordinates.z.mapv(|value| value as u64))?;
-            archive.add_array("multiplicity", &multiplicity(coordinates)?.mapv(|value| value as u64))?;
+            archive.add_array(
+                "multiplicity",
+                &multiplicity(coordinates)?.mapv(|value| value as u64),
+            )?;
             archive.finish()?;
         }
     }
@@ -77,15 +80,18 @@ fn export_geometry(output: &Path) -> Result<(), Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut arguments = std::env::args_os().skip(1);
-    let output = arguments.next().ok_or_else(|| std::io::Error::new(
-        std::io::ErrorKind::InvalidInput,
-        "usage: export_filters OUTPUT_DIR",
-    ))?;
+    let output = arguments.next().ok_or_else(|| {
+        std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "usage: export_filters OUTPUT_DIR",
+        )
+    })?;
     if arguments.next().is_some() {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidInput,
             "usage: export_filters OUTPUT_DIR (exactly one output directory required)",
-        ).into());
+        )
+        .into());
     }
     let output = Path::new(&output);
     create_dir_all(output)?;

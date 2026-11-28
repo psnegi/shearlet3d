@@ -1,209 +1,283 @@
 # shearlet3d
 
-Native scientific library, NumPy package, and standalone CLI for the finite-filter **3-D discrete shearlet transform of Negi and Labate**. Multicore CPU execution, `float64` by default, explicit `float32`, streaming hard-threshold denoising, and optional dynamically loaded NVIDIA CUDA execution. This is not a ShearLab 3D implementation.
+A fast implementation of the **3-D discrete shearlet transform** of Negi and Labate
+([IEEE TIP 2012](https://doi.org/10.1109/TIP.2012.2183883)) for video and volume data:
+a Rust core, a NumPy API, a command-line tool, and an optional NVIDIA GPU backend.
 
-**Current evidence:** CPU/Octave intermediate parity passes in both precisions. Native CUDA code and both precision variants of the original kernels compile; numerical GPU execution is **unvalidated** without a working device. Publication remains blocked by source-derived rights, dependency-policy decisions, target-platform validation, and registry ownership. No PyPI release, software DOI, cross-platform binary validation, or GPU speedup is claimed.
+Shearlets split a volume into scales and many orientations, so that edges and moving
+surfaces end up in a few large coefficients while noise spreads thinly over all of
+them. Thresholding the small ones is a strong, training-free denoiser, and the
+coefficients themselves are useful features for anything that cares about oriented
+structure in 3-D.
 
-## Install and run
+![Frame 24 of the synthetic demo: clean, noisy, denoised, and residuals](assets/demo/frame-0024.png)
 
-From this checkout, with Rust ≥1.88 and the platform C toolchain available:
+*Synthetic 96×96×48 video, noise σ = 30 on a 0–255 scale: 18.59 dB → 31.28 dB PSNR.
+[All frames](assets/demo/comparison.gif) · [numbers](assets/demo/metrics.json)*
+
+Denoising one 192×192×192 volume with the default transform (348 directional bands):
+
+| Implementation | Time | |
+|---|---:|---|
+| Original MATLAB code, run in GNU Octave | 741 s | measured earlier, on an older laptop CPU |
+| This library before the current optimisation | 39.1 s | i7-14700F |
+| This library, CPU, float64 | 4.4 s | i7-14700F |
+| This library, CPU, float32 | 2.4 s | i7-14700F |
+| This library, GPU, float32 | **0.49 s** | RTX 5060 Ti |
+
+The float64 result matches the original code's PSNR to ten digits (see [Validation](#validation)).
+
+## Install
+
+You need Python ≥ 3.10 and a Rust toolchain (the package is compiled on install; there
+is no PyPI wheel yet).
 
 ```sh
-python -m pip install .
-shearlet3d demo --output results/demo
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # only if you have no Rust
+git clone https://github.com/psnegi/shearlet3d && cd shearlet3d
+pip install .                  # CPU
+pip install ".[cuda12]"        # CPU + NVIDIA GPU (Linux/Windows x86-64)
 ```
 
-A compatible built wheel needs neither compiler nor MATLAB/Octave. The local Linux x86-64 / CPython 3.14 validation artifact is installed with:
+The `cuda12` extra pulls NVIDIA's CUDA 12 runtime wheels, so you need a recent NVIDIA
+driver but no CUDA toolkit. A system CUDA 12.x install works too. Check what you got:
 
 ```sh
-python -m pip install --only-binary=:all: dist/recovery-wheel/*.whl
+shearlet3d diagnostics --json     # "cuda": {"available": true, ...} if the GPU is usable
+shearlet3d demo --output results/demo                      # writes PNG/GIF/HTML report
+shearlet3d demo --output results/demo-gpu --backend cuda:0
 ```
 
-`dist/` is generated build output, not committed. The local host build uses its actual manylinux tag; it is **not** evidence for the CI's intended glibc ≥2.28 floor. The [release workflow definitions](.github/workflows/wheels.yml) target CPython 3.10–3.14 on Linux x86-64/aarch64, Windows x86-64, and macOS x86-64/arm64. Those targets require their own installed-artifact proof before publication. Base installation requires NumPy only and does not install or load NVIDIA libraries.
+Without Python: `cargo install --path crates/shearlet3d-cli --features cuda` gives the
+same `shearlet3d` binary.
 
-Native-only installation:
-
-```sh
-cargo install --path crates/shearlet3d-cli --locked
-shearlet3d demo --shape 23,37,5 --sigma 30 --output results/smoke
-```
-
-The no-download demo writes `clean.npy`, `noisy.npy`, `denoised.npy`, calibration and metric archives, labeled PNG comparisons/central-half crops, `comparison.gif`, and `report.html`. Open `results/demo/report.html` locally. Existing outputs require explicit `--overwrite`.
-
-## NumPy
-
-After the demo, this is a complete five-line numerical consumer:
+## Use
 
 ```python
 import numpy as np
-from shearlet3d import Plan
-noisy = np.load("results/demo/noisy.npy", allow_pickle=False)
-plan = Plan(noisy.shape)
-denoised = plan.denoise(noisy, sigma=30)
+import shearlet3d as sh
+
+video = np.load("noisy.npy")                 # shape [row, column, frame], any size
+
+# One call. sigma is in the units of your data; leave it out to have it estimated.
+clean = sh.denoise(video, sigma=30)
+clean = sh.denoise(video, sigma=30, backend="cuda:0", dtype="float32")   # GPU
+
+# Reuse a plan when you process many volumes of the same shape.
+plan = sh.Plan(video.shape, backend="cuda:0", dtype="float32")
+clean = plan.denoise(video, sigma=30)
+
+# The transform itself. Mind the size: see "Memory" below.
+plan = sh.Plan((64, 64, 64))
+coefficients = plan.forward(volume)
+band = coefficients.detail(cone=0, level=0, l2=3, l1=2)     # one oriented band
+restored = plan.inverse(coefficients)                        # equals volume to ~1e-13
 ```
 
-`Plan.forward` returns owned `Coefficients`; `Plan.inverse` reconstructs them. `Plan.calibrate(noise)` accepts the actual unit-normal tensor. Omitting it uses independently seeded native setup noise and a fingerprinted user cache. `sigma=None` uses native symmetric-extension sym4 detail MAD; a one-sample input requires explicit sigma. `sigma=0` returns an owned unchanged input without calibration/FFT work while still rejecting invalid arguments.
-
-Coefficients support `copy`, `filled_like`, `axpby`, numeric-only NPZ save/load, and explicit `approximation()` / `detail(cone, level, l2, l1)` extraction. CUDA coefficients retain their device context and stay resident through arithmetic; `to_host()` and serialization are explicit download boundaries. Saved mathematical metadata, precision, shapes, gains, and fingerprints are checked before reuse. Loading checks aggregate coefficient storage before payload reads; CLI inverse reserves plan/workspace memory first, then applies the remaining host budget to loading.
-
-Standalone `pyramid_decompose` / `pyramid_reconstruct`, real/complex `convolve`, and `convolve_separable` use the same Rust engine. Custom pyramid transitions are host-evaluated, finite in `[0,1]`, and must vanish exactly at the lowpass support endpoint; valid scaled passbands are not silently saturated. See [the executable script](examples/quickstart.py) and [notebook](examples/quickstart.ipynb).
-
-## Shapes, units, and memory
-
-Logical axes are **`[row, column, frame]`**, last axis contiguous. Strided/Fortran NumPy inputs are converted in logical order, not axis-reversed. Integer input is promoted without intensity rescaling. All reported metrics use raw floating samples, not display-clipped PNG/GIF pixels.
-
-- Any nonempty rectangular shape is accepted subject to checked working memory and backend limits; input dimensions need not satisfy a divisibility rule.
-- Internal padding repeats the terminal sample on the high side of each axis independently. Inverse and denoise crop only the final spatial result.
-- Three-level mode 1.5 maps `(23,37,5)` through `(24,48,24) → (16,32,16) → (8,16,8) → (4,8,4)`. Aligned `(48,72,24)` is not padded. This is not spatial resampling.
-- Use `plan.estimate_memory(materialize=False)` for denoising and `materialize=True` for a full forward transform. Full coefficient storage is deliberately much larger than streaming denoising.
-- `memory_limit_bytes` limits host work; `gpu_memory_limit_bytes` limits device work. The CUDA default is 80% of queried free device memory, including explicitly managed cuFFT scratch. Exact overlap-save directional convolution is used when full scratch does not fit; an irreducible global pyramid FFT cannot be replaced by independent image tiles.
-- `None` means no caller-imposed host cap, not infinite physical memory. Allocation, overflow, invalid metadata, and unavailable backends are errors; levels, samples, or precision are never silently reduced.
-- Host estimates account for simultaneous real/packed/full Fourier buffers, transition factors, retained FFT plans and per-worker scratch, not a fixed multiplier over every sample. Supplied inverse coefficients count toward the configured total budget but are not charged twice against already-free physical memory. RustFFT does not expose internal plan/cache heap sizes; their documented engineering allowance is not an RSS guarantee.
-
-Sigma is in the input's intensity units: `30` for an original `[0,255]` signal is `30/255` for a normalized `[0,1]` signal. PSNR requires an explicit positive `data_range`; the video protocol uses **255**, regardless of observed extrema. SNR is in dB by default; `db=False` requests linear SNR. RMSE and Frobenius error are distinct. Strict JSON represents infinite/undefined metrics with null plus a status field.
-
-## CLI and media
+From the shell, on `.npy`, `.npz`, `.mat` (v5) or multipage TIFF:
 
 ```sh
-shearlet3d inspect volume.mat --key X
-shearlet3d transform results/demo/noisy.npy --output results/coefficients.npz
-shearlet3d inverse results/coefficients.npz --output results/reconstructed.npy
-shearlet3d denoise results/demo/noisy.npy --sigma 30 \
-  --reference results/demo/clean.npy --output results/denoised.npy
-shearlet3d diagnostics --json
+shearlet3d denoise noisy.npy --sigma 30 --output clean.npy --backend cuda:0 --precision f32
+shearlet3d transform volume.npy --output coefficients.npz
+shearlet3d inverse coefficients.npz --output volume.npy
 ```
 
-Other commands: `calibrate`, `benchmark`, and `report`. `python -m shearlet3d` and the Python console entry invoke the same Rust parser as the standalone binary. Inverse derives its shape/configuration/precision from the archive; conflicting overrides fail.
+`shearlet3d <command> --help` lists every option. [examples/quickstart.py](examples/quickstart.py)
+and the [notebook](examples/quickstart.ipynb) are runnable end to end.
 
-Shape-based calibration validates the configuration/backend and preflights its plan before generating setup noise. Invalid options cannot trigger a large random-volume allocation first. Generated archives carry the same generator, seed/stream, algorithm, and numerical identity used by the calibration cache; externally supplied tensors remain distinct.
+## How it works
 
-Shared plan options: `--levels`, `--directions` (square counts or `l2xl1` pairs), `--filter-size`, `--filter-kind`, `--pyramid-mode`, `--precision`, `--threads`, `--backend`, and host/device memory limits. The default is three levels, weighted supports `24/24/24`, directions `8×8/6×6/4×4`, mode 1.5, multipliers `3.3/3/3`.
+```text
+                        ┌─────────────────────┐
+  volume ──────────────►│  multiscale pyramid │  band-pass split in the Fourier domain
+  [row, column, frame]  └──────────┬──────────┘
+                                   │
+        ┌──────────────────────────┼──────────────────────────┬───────────────┐
+        ▼                          ▼                          ▼               ▼
+   fine detail               middle detail              coarse detail     low-pass
+   full size                 2/3 size                   1/3 size          1/6 size
+        │                          │                          │               │
+   3 cones × 8×8             3 cones × 6×6              3 cones × 4×4         │
+   = 192 directions          = 108 directions           = 48 directions       │
+        │                          │                          │               │
+        └───── each direction: convolve the band with one 24×24×24 filter ────┤
+                                                                              ▼
+                                               348 oriented bands + 1 low-pass band
+```
 
-`read_volume(path, key="X", rgb="error")` shares native MAT v5, NPY/NPZ, uint8/uint16/f32/f64 multipage TIFF and BigTIFF decoding with the CLI. A 2-D image becomes one frame. Missing keys, complex spatial input, object arrays, inconsistent TIFF pages, and unsupported MAT/HDF5 formats fail explicitly. Numeric NPY/NPZ readers validate header/payload sizes and saved shapes before bulk allocation, preserve endian and integer precision, and decode with fallible bounded scratch. Allocation failures, including Fortran-to-C normalization, remain `MemoryError` in Python.
+The three "cones" are the pyramids of frequency space around the row, column and frame
+axes; within each, a grid of shear parameters picks an orientation. The directional
+filters of a level sum to a delta, so **reconstruction is just adding the bands back and
+inverting the pyramid** — which is why the transform is exactly invertible.
 
-RGB TIFF/video requires `rgb="luma"` / `--rgb luma`. Encoded video alone requires user-installed `ffprobe`/`ffmpeg`; frame order, count, rate, sample precision, luminance weights, and integer rounding are recorded. No FFmpeg binary is redistributed or downloaded. Directions remain in array-index space; anisotropic physical voxels are not resampled.
+Denoising is the same pipeline with a threshold in the middle:
 
-The optional Matplotlib `visual` extra provides `view(..., data_range=...)` and `plot_points(...)`; playback returns an animation without calling `show()`, accepts an RGB tuple, and uses recorded FPS or 30 FPS. Point clouds use one scatter collection. Headless callers select their own backend and save/close returned figures.
+```text
+  noisy ─► pyramid ─► for each direction:  c = band ∗ filter
+                                           keep c where |c| > k · σ · gain(direction)
+                                           add to the band's running sum
+        ─► inverse pyramid ─► denoised
+```
 
-## Measured numerical evidence
+`gain(direction)` is the response of that filter to unit white noise; it is measured once
+per configuration and cached. `k` is 3.3 at the finest level and 3 elsewhere. Coefficients
+are thresholded and summed one direction at a time, so denoising never holds all 348
+bands in memory.
 
-The preserved reference is upstream commit `b5111438446454a9b95770c6f0da410965628409`, executed privately with GNU Octave 11.1.0. Its unsafe historical MEX product is replaced only in the isolated reference adapter by ordinary `A.*B`; no historical binary is loaded. Source and data hashes, actual observation/calibration tensors, and corrected wrapper behavior are recorded.
+## Benchmarks
 
-The initial fixture comparison covers **1,791 arrays per precision**: all-mode/spatial/Fourier pyramid bands, weighted/inclusive/characteristic filters, schedule kernels, selected coefficients, MAD gains, thresholds, and reconstruction. Maximum normalized absolute errors were `9.3133e-10` for f64 and `5.6502e-5` for f32 under the declared array-normalization gates. The streamed reference adapter reproduced all 93 shared case arrays **exactly**, while retaining one directional coefficient at a time instead of a full cone.
+Default transform, synthetic video with σ = 30 noise, median of three warm runs,
+GPU times include copying the volume to and from the device.
+Intel i7-14700F (28 threads, 16 GB), NVIDIA RTX 5060 Ti 16 GB.
 
-Local Linux x86-64 / CPython 3.14 checks: **97 core tests passed** (8 real-GPU tests ignored), **85 Python tests passed** (2 real-GPU tests skipped), including 44 experiment-recovery/deadline cases. The exact wheel and standalone binary passed **118 installed-workflow scenarios**, including 22 CLI commands, in an isolated NVIDIA-free base environment. Regression coverage includes malformed numeric input without allocator aborts, typed Fortran-layout allocation failures, total serialized-coefficient budgets before payload loading, and seeded CLI calibration reused through the real cache consumer. These checks do not establish other-platform or real-device support.
+Denoising time in seconds (calibration not included):
 
-| Measured case | Calibration / observations | Noisy PSNR dB | Octave PSNR dB | Rust CPU f64 PSNR dB | Rust CPU f32 PSNR dB | CPU f64 SNR dB |
-|---|---|---:|---:|---:|---:|---:|
-| Public motion demo, `96×96×48` | Native ChaCha8 streams 0/1, seeds 0/0 | 18.59 | — | 31.28 | — | 20.08 |
-| Shared source fixture, `48×72×24` | Recalibrated, actual Octave tensors, seeds 0/1729 | 18.58 | 32.84 | 32.84 | 32.84 | 24.66 |
+| Volume | CPU float64 | CPU float32 | GPU float64 | GPU float32 | PSNR in → out (dB) |
+|---|---:|---:|---:|---:|---:|
+| 64³  | 0.32 | 0.17 | 0.16 | 0.033 | 18.58 → 28.22 |
+| 128³ | 2.16 | 1.34 | 1.48 | 0.20  | 18.59 → 28.45 |
+| 192³ | 4.42 | 2.42 | 2.24 | 0.49  | 18.59 → 34.81 |
+| 256³ | 12.1 | 7.04 | 5.55 | 1.32  | 18.59 → 34.86 |
 
-These are different signals/noise realizations, not a pooled benchmark or a claim that rewriting improves PSNR. Volume PSNR uses one MSE over all voxels, never mean frame PSNR. The original source wrapper's stored approximation was the first highpass rather than the final lowpass; corrected low-level reference output is the parity oracle.
+All backends and precisions give the same PSNR to the digits shown.
 
-### Original synthetic visual evidence
+Reproduce on your own machine (no data needed, about ten minutes):
 
-![Original synthetic motion, frame 24 of 48: clean, noisy, denoised and shared-scale residuals](assets/demo/frame-0024.png)
+```sh
+python benchmarks/bench.py --output benchmarks/measured/my-machine.json
+```
 
-Original generated signal, **442,368 samples / 48 frames**; frame 24 noisy/denoised PSNR **18.54 / 31.79 dB**. Full configuration: weighted `24/24/24`, directions `8×8/6×6/4×4`, three levels, mode 1.5, sigma 30, multipliers `3.3/3/3`, CPU f64, observation/calibration seeds 0/0, independent ChaCha8 streams. Display range `[0,255]`; noisy numerical samples are neither clipped nor quantized. [All-frame GIF](assets/demo/comparison.gif), [static gallery HTML](assets/demo/report.html) (download/open locally), [raw metrics/configuration/hashes](assets/demo/metrics.json).
+Raw numbers for the table above: [benchmarks/measured/i7-14700F_rtx5060ti.json](benchmarks/measured/i7-14700F_rtx5060ti.json).
 
-Original Coastguard/Mobile2/Tempete images are not published without data permission. Aggregate numerical evidence does not grant image redistribution rights.
+Things worth knowing when reading these:
 
-### Interrupted full-volume study
+- **Use float32 on the GPU.** Consumer GPUs are several times slower in double precision; the
+  denoised PSNR is the same to four decimals.
+- **The CPU is limited by memory bandwidth, not cores.** Each direction needs an FFT volume
+  that does not fit in cache. The CPU path is written to sweep it as few times as possible,
+  and stops scaling beyond roughly eight threads.
+- **Calibration** (the `gain` table) costs about two denoising passes the first time a
+  configuration is used and is cached on disk afterwards.
 
-The 32-hour local study was stopped, not declared complete. It preserved **23 passed f32 cases** and **23 matching reference exports**. All 23 f64 attempts were rejected before transformation by the old `9,736,110,080`-byte preflight; none counts as f64 numerical evidence. Recorded completed reference processes consumed **30.09 hours**, versus **1.98 hours** for the successful native f32 processes. The runner must not continue launching expensive reference cases after such a systematic native failure.
+### Accuracy
 
-Preserved f32 results below are means of the three whole-volume measurements for seeds 0/1/2. Protocols remain separate. The two completed Mobile2 sigma-40 seeds are not included in this three-seed table; Tempete has no completed full-volume record. These results belong to the stopped run's original artifact, not a later rebuilt binary.
+Measured by the same benchmark run and by the test suite:
 
-| Dataset | Calibration protocol | Sigma | Mean f32 PSNR dB | Mean f32 SNR dB |
-|---|---|---:|---:|---:|
-| Coastguard | Recalibrated | 30 | 27.31723 | 20.25445 |
-| Coastguard | Recalibrated | 40 | 26.11118 | 19.04841 |
-| Coastguard | Recalibrated | 50 | 25.19317 | 18.13039 |
-| Coastguard | Repository-cached | 30 | 27.31662 | 20.25384 |
-| Coastguard | Repository-cached | 40 | 26.11112 | 19.04835 |
-| Coastguard | Repository-cached | 50 | 25.19385 | 18.13108 |
-| Mobile2 | Repository-cached | 30 | 28.84189 | 23.89751 |
-
-Maximum observed f32 loss against the matched reference was `3.8703e-6 dB`, within the `0.05 dB` gate. **[INFERENCE]** Completing the remaining original-volume reference cases at the observed per-protocol median rates projects approximately **42 reference-only hours**, excluding pending native work, exports/comparisons and the synthetic control. This is not a completion promise. The bounded f64 recovery below passed without restarting that full study.
-
-### Verified memory-fixed full-size recovery
-
-A new native artifact passed Coastguard `192×192×192`, repository-cached gains, sigma 30, observation seed 0, CPU f64, eight threads, against the preserved complete Octave reference:
-
-| Volume metric | Matched Octave | Native CPU f64 |
+| Check | float64 | float32 |
 |---|---:|---:|
-| PSNR dB | 27.3196254669 | 27.3196254669 |
-| SNR dB | 20.2568491593 | 20.2568491593 |
+| Forward then inverse, relative L2 error (64³) | 1e-15 | 3e-7 |
+| GPU vs CPU, forward coefficients, relative | 1e-15 | 6e-7 |
+| GPU vs CPU, denoised volume, max difference (range 255) | 5e-13 | a few units at isolated voxels |
+| GPU vs CPU, denoised PSNR | identical | within 1e-4 dB |
 
-Exported intermediate comparisons passed. Real filtered noise-free reconstruction (sigma 1, all threshold multipliers zero, **not** the sigma-zero identity shortcut) had relative L2 error `5.9249e-16` and peak-normalized maximum error `1.6997e-15`. Native warm median denoise time was **53.28 seconds**; measured process peak RSS was **1,440,755,712 bytes**, including the CLI's work outside the core estimate.
+The float32 row is not a bug: hard thresholding is a step function, so a coefficient
+that lands within rounding error of its threshold may be kept on one backend and dropped
+on the other. It affects a handful of voxels and no aggregate metric. Results do not
+depend on the number of CPU threads.
 
-At the per-denoise warm-median level for this same case, Octave took **741.04 seconds** and the native CPU f64 implementation took **53.28 seconds**: **13.91× faster** (92.8% less time). The Octave producer's 3,903.80-second wall time includes setup, warmup/repeats, and comparison exports; it is not comparable to one native run.
+### Memory
 
-The bounded invocation took **617.28 seconds**, including warm/cold repetitions, exported comparisons, and the separate noise-free prerequisite. It reused the existing reference and paused after one of two requested cases; the synthetic control remained pending. A zero-work resume then verified hashes and skipped the completed case. A [curated, data-free case summary](benchmarks/evidence-coastguard-192-sigma30-f64.json) is committed; source-video-derived arrays and raw run files remain local and uncommitted. This is one case, not the complete 108-case study.
+| | 192³ float64 | 192³ float32 |
+|---|---:|---:|
+| Denoise, CPU (host RAM) | 2.7 GB | 1.4 GB |
+| Denoise, GPU (device RAM) | 0.9 GB | 0.5 GB |
+| All coefficients from `forward` | 12.8 GB | 6.4 GB |
 
-### Bounded recovery and full-study measurements
+The transform is about 220× redundant, so `forward` on a large volume is the expensive
+operation; `plan.estimate_memory(materialize=True)` tells you before you try. The CPU uses
+spare RAM for parallel workers; pass `memory_limit_bytes=` (or `threads=`) to cap it, and
+`gpu_memory_limit_bytes=` for the device. When a volume does not fit, the convolutions
+fall back to exact overlapping tiles rather than failing or changing the result.
 
-Start with a bounded case and reuse completed verified reference exports. A changed native binary requires a **new output directory**; old native records are never silently imported as proof of the new artifact:
+## Validation
+
+**Against the original MATLAB implementation.** The reference code was run in GNU Octave
+11.1 and compared stage by stage: 1,791 intermediate arrays per precision (pyramid bands,
+filters, coefficients, noise gains, thresholds, reconstructions) agree to 9.3e-10
+(float64) and 5.7e-5 (float32), normalised. On the full 192×192×192 *Coastguard* sequence
+at σ = 30:
+
+| | PSNR (dB) | SNR (dB) |
+|---|---:|---:|
+| Original code (Octave) | 27.3196254669 | 20.2568491593 |
+| shearlet3d, CPU float64 | 27.3196254669 | 20.2568491593 |
+
+That comparison was made on the previous commit and needs the original sources and test
+videos, which are not redistributed here ([summary](benchmarks/evidence-coastguard-192-sigma30-f64.json),
+[runner](benchmarks/run.py)). The CPU path has since been rewritten for speed; its output
+differs from that commit by at most 8.5e-14 on the demo volume (range 255).
+
+**On every checkout.** `cargo test` (100 tests) and `pytest` (87 tests) cover the pyramid,
+filters, convolutions against direct summation, SciPy and PyWavelets cross-checks, I/O
+hardening and memory limits.
+
+**On a real GPU.** Ten device tests compare the GPU against the CPU, including the full
+default transform in both precisions. They passed on an RTX 5060 Ti (driver 580, CUDA
+12.8 and 12.9 runtimes). That is one card on Linux; Windows and other GPUs are untested.
 
 ```sh
-python benchmarks/run.py --datasets-root .reference/upstream/Data \
-  --reference .reference/upstream --output results/recovery \
-  --reuse-reference-from results/full-validation \
-  --native-cli /absolute/path/to/memory-fixed/shearlet3d \
-  --octave /absolute/path/to/octave-cli \
-  --dataset coastguard --protocol repository-cached \
-  --sigma 30 --seeds 0 --dtype f64 --threads 8 \
-  --max-cases 1 --reference-timeout 7200 --native-timeout 900
+cargo test --release --workspace --exclude shearlet3d-python
+cargo test --release -p shearlet3d-core --features cuda --lib -- --ignored --test-threads=1   # GPU
+pip install ".[dev]" && SHEARLET3D_TEST_CUDA=1 pytest                                         # drop the variable without a GPU
 ```
 
-`--max-cases` bounds newly attempted requested native cases; noise-free prerequisites run separately. The unchanged synthetic control is also requested, so this command pauses after one of two cases and reports `passed=false`, not a completed study. Repeat the same scientific/artifact configuration with `--resume --max-cases 0` to validate checkpoints without starting new work; a positive limit continues bounded pending work. Execution limits may change on resume. Legacy outputs without strict `state.json` cannot resume in place: preserve them and use a new output with `--reuse-reference-from`.
+## Details that matter
 
-The runner prints flushed stage/case progress and stops at the first failure by default. `--continue-on-error` explicitly enables audit-all behavior. Native/reference deadlines terminate their POSIX process groups; attempt logs, completed evidence, and atomic checkpoints survive timeout/interruption. Resume verifies configuration, native artifact identity, file hashes, source producer parameters, numerical harness, datasets and thread settings before skipping work. Paused and failed runs never claim full completion.
+- **Axes** are `[row, column, frame]`. Any shape works; volumes are padded internally by
+  repeating the last sample and cropped on the way out.
+- **σ is in your data's units**: 30 for 0–255 data is 30/255 for 0–1 data. `sigma=None`
+  estimates it from the finest wavelet scale.
+- **PSNR needs an explicit peak**: `sh.psnr(clean, x, data_range=255)`. One MSE over the
+  whole volume, not an average of per-frame PSNRs.
+- **The GPU is never used silently, and never silently abandoned.** `backend="cuda:0"` either
+  runs on the device or raises an error that says what is missing.
+- **Options**: `levels`, `directions`, `filter_sizes`, `filter_kind`, `pyramid_mode`,
+  `dtype`, `threads`. The defaults reproduce the original code: 3 levels, 8×8 / 6×6 / 4×4
+  directions per cone, filter support 24, pyramid mode 1.5.
+- **Also exported**: `pyramid_decompose` / `pyramid_reconstruct` (N-D), `convolve`,
+  `convolve_separable`, `estimate_sigma`, `read_volume`, `psnr`, `snr`, `rmse`.
 
-The complete study remains deliberately expensive; only request it with a suitable runtime budget:
+## Differences from the paper and the original code
 
-```sh
-python benchmarks/run.py --datasets-root .reference/upstream/Data \
-  --reference .reference/upstream --output results/validation-next \
-  --reuse-reference-from results/full-validation \
-  --native-cli /absolute/path/to/shearlet3d --octave /path/to/octave-cli \
-  --protocol repository-cached --protocol recalibrated \
-  --sigma 30 40 50 --seeds 0 1 2 --threads 8 \
-  --reference-timeout 7200 --native-timeout 1800
+- The default direction schedule is the original code's 8×8 / 6×6 / 4×4, not the paper's
+  8×8 / 4×4 / 4×4. Pass `directions=` to change it.
+- Thresholding is the code's fixed-multiplier hard threshold, not BayesShrink.
+- Fixed in passing: the original wrapper stored the first high-pass band as its
+  "approximation", forced single precision and cubic power-friendly sizes, and computed
+  metrics on integer-cast data. PSNR here uses peak 255; the legacy peak-256 figure is
+  0.034 dB higher by definition.
+- Not included: the paper's video-enhancement routine, and the combined
+  shearlet + local-DCT denoiser. See the [authors' software page](https://www.math.uh.edu/~dlabate/software.html).
+- This is not ShearLab 3D, which is a different construction.
+
+## Citing
+
+If you use this in research, please cite the method and the software revision you ran:
+
+```bibtex
+@article{NegiLabate2012,
+  author  = {Negi, Pooran Singh and Labate, Demetrio},
+  title   = {3-D Discrete Shearlet Transform and Video Processing},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {21}, number = {6}, pages = {2944--2954}, year = {2012},
+  doi     = {10.1109/TIP.2012.2183883}
+}
 ```
 
-Both protocols are separate: the committed gains have unknown historical shape/filter/seed provenance; recalibration consumes the exported tensor, not a supposedly matching seed from another RNG. Each protocol has 27 cases: three full 192-frame videos × three noise levels × three seeds. CPU f64/f32 run first; a CUDA comparison must explicitly request `--backend cuda:0` and a validated artifact/device. All per-seed rows, means, per-frame metrics, hashes, numerical failures, cold/warm timing and RSS evidence are written under the selected output. Missing performance evidence is explicit, never a fabricated speedup. Source-video galleries stay private unless exact dataset permissions are supplied.
+More entries, including the 2-D shearlet and surfacelet-pyramid papers this builds on, are
+in [citations.bib](citations.bib) and [CITATION.cff](CITATION.cff).
 
-## Optional CUDA: explicit and unvalidated here
+## License and status
 
-A CUDA-capable Linux/Windows x86-64 wheel can use the pinned `cuda12` extra: CUDA runtime `12.9.79`, NVRTC/nvJitLink `12.9.86`, cuFFT `11.4.1.4`. NVIDIA's driver/runtime terms are separate. A source build enables the Rust `cuda` feature; no SDK headers or nvcc are required for the CPU path.
+New code is [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Two things
+are still open before a formal release, and you should know about them:
 
-```sh
-python -m pip install --only-binary=:all: 'path/to/CUDA-capable-wheel.whl[cuda12]'
-shearlet3d diagnostics --json
-shearlet3d demo --backend cuda:0 --output results/cuda-demo
-```
+- The filter construction follows the original MATLAB code closely, and parts of the
+  pyramid follow SurfBox. Redistribution rights for those source-derived parts have not
+  been cleared in writing yet; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
+  [licensing/provenance.toml](licensing/provenance.toml) track each component.
+- There is no PyPI package or DOI yet, and binaries have only been exercised on Linux
+  x86-64. macOS and Windows builds are set up in CI but unverified.
 
-Use a real compatible wheel filename in the install command. Native users provide `--cuda-library-path` or a standard CUDA installation. Missing/incompatible driver/runtime, wrong architecture, compilation, allocation, and execution failures are actionable errors, **never CPU fallback**. Initialization caches only success; compiled device/precision resources are reused without sharing caller budgets.
-
-Both f32/f64 kernels were compiled by actual NVRTC 12.9 for an offline `compute_75` check with precise math; **that is not GPU numerical proof**. Real-device release gates exercise exact installed wheel/native bytes, full-volume comparisons, retained coefficients/arithmetic, device sigma/calibration, and constrained-memory convolutions. CUDA artifacts cannot be approved by a CPU-only report. See [deployment and gate requirements](tools/release/DEPLOYMENT.txt).
-
-## Method and code differences
-
-- Preserves the source's finite Cartesian ray rasterization, overwrite order, coverage normalization, twice-`fftshift` construction, and real spatial kernels. The accurate default name is **weighted**: the historical constructor does not call the smooth Meyer helper. Inclusive support-25 and characteristic support-8 families remain distinct.
-- Corrects the wrapper's final-lowpass selection, forced single/uint8 precision, unnecessary cube/divisibility restrictions, terminal padding, rectangular gain indexing, even-kernel MATLAB `same` crop, separable convolution ordering, integer metric subtraction, and RMSE/Frobenius naming.
-- Uses periodic global pyramid boundaries and zero-extended linear directional convolution. Even kernels crop full convolution at `floor(kernel_length/2)`, not SciPy's different even-kernel `same` convention. Internal terminal extension is a third, explicit boundary policy.
-- Keeps the repository direction schedule `8×8/6×6/4×4`, not the paper's `8×8/4×4/4×4`. Fixed-multiplier hard thresholding is **not BayesShrink**. No thresholds are tuned on the evaluation frames.
-- A centered-delta sum of discrete kernels establishes linear reconstruction; it does not prove the continuous Parseval theorem. Legacy peak-256 PSNR is `0.0339956976 dB` higher than peak-255 solely by definition, not better denoising.
-
-Shared FFTs, packed spectra, bounded scratch, and streaming remove computational redundancy without changing the baseline. Paper-matched schedules, adaptive/BayesShrink thresholds, explicitly different smooth-window variants, and combined shearlet/local-DCT iterative denoising require separate controlled experiments; they are not silently implemented improvements. The paper's separate video-enhancement routine is absent from this checkout; use the [authors' published demonstrations](https://www.math.uh.edu/~dlabate/software.html).
-
-## Attribution, licensing, and releases
-
-Cite the software revision actually used and [Negi & Labate (2012)](https://doi.org/10.1109/TIP.2012.2183883); supporting methods are [Easley, Labate & Lim (2008)](https://doi.org/10.1016/j.acha.2007.09.003) and [Lu & Do (2007)](https://doi.org/10.1109/TIP.2007.891785). Machine-readable entries: [CITATION.cff](CITATION.cff), [BibTeX](citations.bib).
-
-[Evidence-classified related work](THIRD_PARTY_NOTICES.md#evidence-classified-related-work) distinguishes verified toolbox adaptation (ShearCuda), method applications (medical fusion, video quality, microseismic processing), the different ShearLab 3D construction, and follow-on combined dictionaries. ShearCuda/GPUmat GPL code is prior art, not a copied dependency. No paper figures/PDFs or institutional endorsement are implied.
-
-[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) covers authorized new contributions only. It does **not** retroactively license historical MATLAB, coauthor/third-party code, or data. The [component ledger](licensing/provenance.toml), [full notices](THIRD_PARTY_NOTICES.md), and generated locked dependency inventories retain those boundaries. Source-derived Negi/Labate and SurfBox rights remain unresolved; the unused Lim scalar-window helper is absent from the native engine, not relicensed. The inspected NumPy wheel bundles LGPL libquadmath, so the permissive-only closure checker correctly blocks it pending a separate distribution-policy decision; it is not mislabeled BSD.
-
-Release automation builds checksummed platform artifacts, resolves binary dependencies at the advertised OS floor, exercises installed consumers, and requires rights, dependency, CPU/reference, and real-GPU evidence tied to exact artifacts. Protected GitHub environments and PyPI OIDC still require actual owner approval and trusted runners. No tokens, automatic driver installs, paid cloud execution, or unverified publication claims are included.
+NVIDIA's runtime libraries are theirs, under their own terms; nothing of NVIDIA's is
+bundled.

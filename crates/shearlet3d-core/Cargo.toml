@@ -27,4 +27,8 @@ rand_chacha.workspace = true
 rand_distr.workspace = true
 ndarray-npy.workspace = true
 zip = { version = "6", default-features = false, features = ["deflate"] }
+
+# NVIDIA ships CUDA for x86-64 Linux/Windows only. Libraries are opened at run
+# time on explicit `cuda:N` use, so no SDK is needed to build or to run on CPU.
+[target.'cfg(all(target_arch = "x86_64", any(target_os = "linux", target_os = "windows")))'.dependencies]
 cudarc = { version = "=0.19.10", optional = true, default-features = false, features = ["std", "driver", "nvrtc", "cufft", "dynamic-loading", "cuda-12090"] }

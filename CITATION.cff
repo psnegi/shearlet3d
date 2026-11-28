@@ -7,8 +7,8 @@ title: "shearlet3d: native implementation of the 3-D discrete shearlet transform
 authors:
   - family-names: Negi
     given-names: Pooran Singh
-repository-code: "https://github.com/psnegi/3dshearlet"
-url: "https://github.com/psnegi/3dshearlet"
+repository-code: "https://github.com/psnegi/shearlet3d"
+url: "https://github.com/psnegi/shearlet3d"
 license: "MIT OR Apache-2.0"
 abstract: >-
   Newly contributed Rust/Python code with separately tracked historical,

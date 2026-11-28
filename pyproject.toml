@@ -19,8 +19,9 @@ classifiers = [
 
 [project.optional-dependencies]
 visual = ["matplotlib>=3.7"]
-# NVIDIA runtime components have separate proprietary terms. This pins the intended
-# CUDA 12.9 closure, not a claim that any untested artifact/device is supported.
+# Optional GPU runtime from NVIDIA's own wheels (separate proprietary terms), so no
+# system CUDA toolkit is needed. Any CUDA 12.x runtime works; these are the versions
+# the GPU tests and benchmarks were run against. An NVIDIA driver is still required.
 cuda12 = [
   "nvidia-cuda-runtime-cu12==12.9.79; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
   "nvidia-cuda-nvrtc-cu12==12.9.86; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
@@ -33,13 +34,15 @@ dev = ["maturin>=1.9,<2", "pytest>=8", "scipy>=1.10", "PyWavelets>=1.4", "nbform
 shearlet3d = "shearlet3d._cli:main"
 
 [project.urls]
-Repository = "https://github.com/psnegi/3dshearlet"
+Repository = "https://github.com/psnegi/shearlet3d"
 
 [tool.maturin]
 manifest-path = "crates/shearlet3d-python/Cargo.toml"
 python-source = "python"
 module-name = "shearlet3d._native"
-features = ["extension-module"]
+# `cuda` only adds the dynamically loaded GPU executor (x86-64 Linux/Windows);
+# it needs no CUDA SDK at build time and is inert until backend="cuda:N" is requested.
+features = ["extension-module", "cuda"]
 include = [
   { path = "LICENSE-MIT", format = ["sdist", "wheel"] },
   { path = "LICENSE-APACHE", format = ["sdist", "wheel"] },

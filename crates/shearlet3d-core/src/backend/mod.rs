@@ -1,3 +1,3 @@
 //! Optional execution backends. CUDA libraries are opened only on explicit CUDA use.
-#[cfg(feature = "cuda")]
+#[cfg(cuda_backend)]
 pub mod cuda;

@@ -8,7 +8,7 @@ permissions:
   actions: read
 jobs:
   rights-and-deployment:
-    if: github.repository == 'psnegi/3dshearlet' && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository == 'psnegi/shearlet3d' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     environment: release-review
     steps:

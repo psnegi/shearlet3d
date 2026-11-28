@@ -463,7 +463,7 @@ def main() -> None:
     dump(args.output / "DEPENDENCIES.spdx.json", {
         "spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0", "SPDXID": "SPDXRef-DOCUMENT",
         "name": f"{args.package}-{args.target}",
-        "documentNamespace": f"https://github.com/psnegi/3dshearlet/spdx/{namespace}",
+        "documentNamespace": f"https://github.com/psnegi/shearlet3d/spdx/{namespace}",
         "creationInfo": {"creators": ["Tool: shearlet3d-closure"],
                          "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
         "packages": spdx_packages,

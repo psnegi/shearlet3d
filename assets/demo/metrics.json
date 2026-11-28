@@ -12,12 +12,12 @@
       {
         "frame": 1,
         "metrics": {
-          "frobenius_error": 1121.628829981897,
-          "mse": 136.5072951656423,
+          "frobenius_error": 1121.6288299818973,
+          "mse": 136.50729516564238,
           "psnr": 26.77924499487301,
-          "rmse": 11.683633645644761,
-          "snr_db": 15.574045105690399,
-          "snr_linear": 36.091464964092395,
+          "rmse": 11.683633645644765,
+          "snr_db": 15.574045105690397,
+          "snr_linear": 36.09146496409238,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -31,12 +31,12 @@
       {
         "frame": 2,
         "metrics": {
-          "frobenius_error": 761.7563208489586,
-          "mse": 62.96361679181224,
+          "frobenius_error": 761.7563208489587,
+          "mse": 62.96361679181226,
           "psnr": 30.139906938102413,
-          "rmse": 7.934961675509986,
+          "rmse": 7.934961675509987,
           "snr_db": 18.908360113587342,
-          "snr_linear": 77.7742821608474,
+          "snr_linear": 77.77428216084739,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -55,7 +55,7 @@
           "psnr": 31.431615743352253,
           "rmse": 6.838477042174858,
           "snr_db": 20.225667241968914,
-          "snr_linear": 105.33355072078163,
+          "snr_linear": 105.33355072078162,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -69,12 +69,12 @@
       {
         "frame": 4,
         "metrics": {
-          "frobenius_error": 642.4472032364913,
-          "mse": 44.78498360963429,
+          "frobenius_error": 642.4472032364914,
+          "mse": 44.784983609634295,
           "psnr": 31.61947941260081,
           "rmse": 6.692158367046785,
           "snr_db": 20.405697565706507,
-          "snr_linear": 109.7917624123486,
+          "snr_linear": 109.79176241234859,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -107,12 +107,12 @@
       {
         "frame": 6,
         "metrics": {
-          "frobenius_error": 650.8639608745326,
-          "mse": 45.96613450144152,
+          "frobenius_error": 650.8639608745325,
+          "mse": 45.966134501441516,
           "psnr": 31.506423773542593,
           "rmse": 6.779832925776381,
           "snr_db": 20.2938067848152,
-          "snr_linear": 106.9992364314414,
+          "snr_linear": 106.99923643144142,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -127,11 +127,11 @@
         "frame": 7,
         "metrics": {
           "frobenius_error": 645.8852492179473,
-          "mse": 45.26559843287,
+          "mse": 45.26559843286999,
           "psnr": 31.573120945425906,
-          "rmse": 6.727971346020285,
+          "rmse": 6.727971346020284,
           "snr_db": 20.38838058048862,
-          "snr_linear": 109.35485222625216,
+          "snr_linear": 109.35485222625218,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -146,11 +146,11 @@
         "frame": 8,
         "metrics": {
           "frobenius_error": 635.1107156552977,
-          "mse": 43.76797104385681,
-          "psnr": 31.71923946420225,
-          "rmse": 6.615736621409351,
+          "mse": 43.76797104385682,
+          "psnr": 31.719239464202246,
+          "rmse": 6.615736621409352,
           "snr_db": 20.541814697569972,
-          "snr_linear": 113.28736350973436,
+          "snr_linear": 113.28736350973435,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -164,12 +164,12 @@
       {
         "frame": 9,
         "metrics": {
-          "frobenius_error": 647.4357542604968,
-          "mse": 45.483187488591405,
+          "frobenius_error": 647.4357542604969,
+          "mse": 45.48318748859141,
           "psnr": 31.552294681723833,
-          "rmse": 6.744122440213508,
+          "rmse": 6.744122440213509,
           "snr_db": 20.37700581066328,
-          "snr_linear": 109.06881158062491,
+          "snr_linear": 109.06881158062488,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -184,11 +184,11 @@
         "frame": 10,
         "metrics": {
           "frobenius_error": 642.4694414985189,
-          "mse": 44.788084121030685,
-          "psnr": 31.619178756382333,
-          "rmse": 6.692390015609572,
+          "mse": 44.78808412103068,
+          "psnr": 31.61917875638234,
+          "rmse": 6.692390015609571,
           "snr_db": 20.455929288134804,
-          "snr_linear": 111.06901715046372,
+          "snr_linear": 111.06901715046374,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -202,12 +202,12 @@
       {
         "frame": 11,
         "metrics": {
-          "frobenius_error": 633.2736151399566,
-          "mse": 43.51513364067165,
+          "frobenius_error": 633.2736151399567,
+          "mse": 43.515133640671664,
           "psnr": 31.744400392323126,
-          "rmse": 6.596600157707882,
+          "rmse": 6.596600157707883,
           "snr_db": 20.554012089032355,
-          "snr_linear": 113.60598431656037,
+          "snr_linear": 113.60598431656032,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -221,12 +221,12 @@
       {
         "frame": 12,
         "metrics": {
-          "frobenius_error": 637.1461361886172,
-          "mse": 44.04895820964453,
+          "frobenius_error": 637.1461361886173,
+          "mse": 44.04895820964455,
           "psnr": 31.691447193832477,
-          "rmse": 6.636938918631429,
-          "snr_db": 20.530711777055288,
-          "snr_linear": 112.99810951769365,
+          "rmse": 6.636938918631431,
+          "snr_db": 20.53071177705528,
+          "snr_linear": 112.9981095176936,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -240,12 +240,12 @@
       {
         "frame": 13,
         "metrics": {
-          "frobenius_error": 625.4095895829187,
-          "mse": 42.441097519778076,
-          "psnr": 31.852937547097582,
-          "rmse": 6.514683224822069,
-          "snr_db": 20.677022346397532,
-          "snr_linear": 116.86978218805368,
+          "frobenius_error": 625.4095895829183,
+          "mse": 42.441097519778026,
+          "psnr": 31.85293754709759,
+          "rmse": 6.514683224822066,
+          "snr_db": 20.677022346397536,
+          "snr_linear": 116.8697821880538,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -278,12 +278,12 @@
       {
         "frame": 15,
         "metrics": {
-          "frobenius_error": 635.8746348448785,
-          "mse": 43.87332370216011,
+          "frobenius_error": 635.8746348448784,
+          "mse": 43.87332370216009,
           "psnr": 31.708798244609117,
-          "rmse": 6.623694112967484,
+          "rmse": 6.623694112967483,
           "snr_db": 20.556642445989194,
-          "snr_linear": 113.67481199344392,
+          "snr_linear": 113.67481199344395,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -297,12 +297,12 @@
       {
         "frame": 16,
         "metrics": {
-          "frobenius_error": 628.5220961736522,
-          "mse": 42.864586087079175,
-          "psnr": 31.809817264588467,
-          "rmse": 6.547105168475544,
-          "snr_db": 20.69466947997475,
-          "snr_linear": 117.34563731389218,
+          "frobenius_error": 628.5220961736525,
+          "mse": 42.864586087079225,
+          "psnr": 31.809817264588464,
+          "rmse": 6.5471051684755475,
+          "snr_db": 20.694669479974745,
+          "snr_linear": 117.34563731389206,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -321,7 +321,7 @@
           "psnr": 31.785674636419316,
           "rmse": 6.565328310563332,
           "snr_db": 20.65673584841178,
-          "snr_linear": 116.32514025501631,
+          "snr_linear": 116.32514025501632,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -335,12 +335,12 @@
       {
         "frame": 18,
         "metrics": {
-          "frobenius_error": 614.6408634712288,
-          "mse": 40.99212142455055,
+          "frobenius_error": 614.6408634712291,
+          "mse": 40.992121424550575,
           "psnr": 32.00379966358788,
-          "rmse": 6.402508994491968,
-          "snr_db": 20.899362733863185,
-          "snr_linear": 123.0088259398773,
+          "rmse": 6.40250899449197,
+          "snr_db": 20.89936273386318,
+          "snr_linear": 123.0088259398772,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -354,12 +354,12 @@
       {
         "frame": 19,
         "metrics": {
-          "frobenius_error": 608.6667176509309,
-          "mse": 40.199129033849616,
+          "frobenius_error": 608.666717650931,
+          "mse": 40.19912903384962,
           "psnr": 32.08863717233458,
           "rmse": 6.340278308863864,
           "snr_db": 20.963925758082365,
-          "snr_linear": 124.85115828797045,
+          "snr_linear": 124.85115828797043,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -374,11 +374,11 @@
         "frame": 20,
         "metrics": {
           "frobenius_error": 615.3457931232001,
-          "mse": 41.086202811894545,
+          "mse": 41.08620281189455,
           "psnr": 31.993843552605398,
           "rmse": 6.409852011700001,
           "snr_db": 20.89585341393944,
-          "snr_linear": 122.90946871108041,
+          "snr_linear": 122.9094687110804,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -393,11 +393,11 @@
         "frame": 21,
         "metrics": {
           "frobenius_error": 610.8872120685709,
-          "mse": 40.492967216678714,
+          "mse": 40.49296721667872,
           "psnr": 32.057007589916985,
           "rmse": 6.363408459047613,
           "snr_db": 20.932667854024945,
-          "snr_linear": 123.9557808214601,
+          "snr_linear": 123.95578082146007,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -431,11 +431,11 @@
         "frame": 23,
         "metrics": {
           "frobenius_error": 625.5813633430689,
-          "mse": 42.464414297110764,
+          "mse": 42.46441429711077,
           "psnr": 31.85055222539839,
-          "rmse": 6.5164725348236345,
+          "rmse": 6.516472534823635,
           "snr_db": 20.73847302738205,
-          "snr_linear": 118.53519070112297,
+          "snr_linear": 118.53519070112296,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -468,12 +468,12 @@
       {
         "frame": 25,
         "metrics": {
-          "frobenius_error": 628.5933259878437,
-          "mse": 42.874302243539454,
+          "frobenius_error": 628.5933259878436,
+          "mse": 42.87430224353944,
           "psnr": 31.80883295671226,
-          "rmse": 6.547847145706705,
-          "snr_db": 20.61579776601553,
-          "snr_linear": 115.23377160816288,
+          "rmse": 6.5478471457067045,
+          "snr_db": 20.615797766015532,
+          "snr_linear": 115.23377160816293,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -507,11 +507,11 @@
         "frame": 27,
         "metrics": {
           "frobenius_error": 623.5412114887613,
-          "mse": 42.187895228393245,
+          "mse": 42.18789522839324,
           "psnr": 31.878925020775508,
-          "rmse": 6.49522095300793,
+          "rmse": 6.495220953007929,
           "snr_db": 20.63629133515783,
-          "snr_linear": 115.77882387230368,
+          "snr_linear": 115.7788238723037,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -525,12 +525,12 @@
       {
         "frame": 28,
         "metrics": {
-          "frobenius_error": 608.0758486401804,
-          "mse": 40.12111954204379,
-          "psnr": 32.097073177720674,
-          "rmse": 6.334123423335213,
-          "snr_db": 20.817309358149956,
-          "snr_linear": 120.70657740327754,
+          "frobenius_error": 608.0758486401801,
+          "mse": 40.12111954204375,
+          "psnr": 32.09707317772068,
+          "rmse": 6.3341234233352095,
+          "snr_db": 20.81730935814996,
+          "snr_linear": 120.70657740327766,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -545,11 +545,11 @@
         "frame": 29,
         "metrics": {
           "frobenius_error": 619.0363044375619,
-          "mse": 41.58050631637519,
+          "mse": 41.580506316375185,
           "psnr": 31.94190587535061,
           "rmse": 6.448294837891269,
           "snr_db": 20.67498719208631,
-          "snr_linear": 116.81502848278947,
+          "snr_linear": 116.81502848278949,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -568,7 +568,7 @@
           "psnr": 31.912633925085963,
           "rmse": 6.4700626230556475,
           "snr_db": 20.640022492493884,
-          "snr_linear": 115.87833575806972,
+          "snr_linear": 115.87833575806971,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -582,12 +582,12 @@
       {
         "frame": 31,
         "metrics": {
-          "frobenius_error": 627.2106701937021,
-          "mse": 42.68589678871885,
+          "frobenius_error": 627.2106701937022,
+          "mse": 42.68589678871887,
           "psnr": 31.82795950914346,
-          "rmse": 6.533444481184397,
-          "snr_db": 20.574057467463103,
-          "snr_linear": 114.13155824268703,
+          "rmse": 6.533444481184398,
+          "snr_db": 20.5740574674631,
+          "snr_linear": 114.13155824268699,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -601,12 +601,12 @@
       {
         "frame": 32,
         "metrics": {
-          "frobenius_error": 623.4992576518827,
-          "mse": 42.182218347704946,
-          "psnr": 31.879509454731224,
-          "rmse": 6.494783933873778,
-          "snr_db": 20.60598731150055,
-          "snr_linear": 114.9737591462029,
+          "frobenius_error": 623.499257651883,
+          "mse": 42.18221834770499,
+          "psnr": 31.87950945473122,
+          "rmse": 6.494783933873781,
+          "snr_db": 20.605987311500545,
+          "snr_linear": 114.97375914620277,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -620,12 +620,12 @@
       {
         "frame": 33,
         "metrics": {
-          "frobenius_error": 620.0625703783104,
-          "mse": 41.71848862675316,
-          "psnr": 31.927517944056202,
-          "rmse": 6.4589851081074,
-          "snr_db": 20.67757744178642,
-          "snr_linear": 116.88472090498747,
+          "frobenius_error": 620.0625703783105,
+          "mse": 41.71848862675318,
+          "psnr": 31.9275179440562,
+          "rmse": 6.4589851081074015,
+          "snr_db": 20.67757744178641,
+          "snr_linear": 116.88472090498742,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -639,12 +639,12 @@
       {
         "frame": 34,
         "metrics": {
-          "frobenius_error": 635.1844157199592,
+          "frobenius_error": 635.1844157199594,
           "mse": 43.77812955441689,
           "psnr": 31.718231587193394,
           "rmse": 6.616504330416243,
           "snr_db": 20.44984994482807,
-          "snr_linear": 110.91364922927936,
+          "snr_linear": 110.91364922927934,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -677,12 +677,12 @@
       {
         "frame": 36,
         "metrics": {
-          "frobenius_error": 622.9690097897984,
-          "mse": 42.11050207882834,
+          "frobenius_error": 622.9690097897983,
+          "mse": 42.110502078828326,
           "psnr": 31.886899413720165,
-          "rmse": 6.489260518643734,
+          "rmse": 6.489260518643732,
           "snr_db": 20.612947507314843,
-          "snr_linear": 115.15816891956668,
+          "snr_linear": 115.1581689195667,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -696,12 +696,12 @@
       {
         "frame": 37,
         "metrics": {
-          "frobenius_error": 622.00444161448,
-          "mse": 41.980200237428505,
+          "frobenius_error": 622.0044416144799,
+          "mse": 41.980200237428484,
           "psnr": 31.900358551159815,
-          "rmse": 6.479212933484167,
-          "snr_db": 20.64389595940762,
-          "snr_linear": 115.98173360045138,
+          "rmse": 6.479212933484165,
+          "snr_db": 20.643895959407622,
+          "snr_linear": 115.98173360045143,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -715,12 +715,12 @@
       {
         "frame": 38,
         "metrics": {
-          "frobenius_error": 640.6601308685773,
-          "mse": 44.536176571673465,
+          "frobenius_error": 640.6601308685772,
+          "mse": 44.536176571673444,
           "psnr": 31.643674307271155,
-          "rmse": 6.673543029881014,
+          "rmse": 6.673543029881013,
           "snr_db": 20.37792615826116,
-          "snr_linear": 109.09192765968257,
+          "snr_linear": 109.09192765968264,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -772,12 +772,12 @@
       {
         "frame": 41,
         "metrics": {
-          "frobenius_error": 632.0996021772592,
-          "mse": 43.35393956951489,
+          "frobenius_error": 632.099602177259,
+          "mse": 43.353939569514885,
           "psnr": 31.76051792952732,
-          "rmse": 6.584370856013116,
+          "rmse": 6.584370856013115,
           "snr_db": 20.52397674830395,
-          "snr_linear": 112.82300812008081,
+          "snr_linear": 112.82300812008083,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -810,12 +810,12 @@
       {
         "frame": 43,
         "metrics": {
-          "frobenius_error": 642.5096629956175,
-          "mse": 44.79369217043642,
-          "psnr": 31.618634997369025,
-          "rmse": 6.692808989537683,
-          "snr_db": 20.38148232049384,
-          "snr_linear": 109.18129270709265,
+          "frobenius_error": 642.5096629956174,
+          "mse": 44.7936921704364,
+          "psnr": 31.61863499736903,
+          "rmse": 6.692808989537681,
+          "snr_db": 20.381482320493845,
+          "snr_linear": 109.18129270709271,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -829,12 +829,12 @@
       {
         "frame": 44,
         "metrics": {
-          "frobenius_error": 650.80071862518,
-          "mse": 45.95720218783103,
-          "psnr": 31.50726779306225,
-          "rmse": 6.779174152345625,
-          "snr_db": 20.29559776265053,
-          "snr_linear": 107.04337072001346,
+          "frobenius_error": 650.8007186251803,
+          "mse": 45.95720218783105,
+          "psnr": 31.507267793062248,
+          "rmse": 6.779174152345627,
+          "snr_db": 20.295597762650527,
+          "snr_linear": 107.0433707200134,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -867,12 +867,12 @@
       {
         "frame": 46,
         "metrics": {
-          "frobenius_error": 696.064295098542,
-          "mse": 52.57221168739475,
+          "frobenius_error": 696.0642950985418,
+          "mse": 52.57221168739474,
           "psnr": 30.92324112907378,
           "rmse": 7.250669740609811,
           "snr_db": 19.71488303983112,
-          "snr_linear": 93.6457999734905,
+          "snr_linear": 93.64579997349053,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -886,12 +886,12 @@
       {
         "frame": 47,
         "metrics": {
-          "frobenius_error": 801.2557466713827,
-          "mse": 69.6626271239057,
-          "psnr": 29.700805122802674,
-          "rmse": 8.346414027826903,
+          "frobenius_error": 801.2557466713826,
+          "mse": 69.66262712390568,
+          "psnr": 29.700805122802677,
+          "rmse": 8.346414027826901,
           "snr_db": 18.48418194660276,
-          "snr_linear": 70.53719650236985,
+          "snr_linear": 70.53719650236987,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -905,12 +905,12 @@
       {
         "frame": 48,
         "metrics": {
-          "frobenius_error": 1117.4003805069333,
-          "mse": 135.47999244325513,
-          "psnr": 26.812051971192083,
-          "rmse": 11.639587296947221,
-          "snr_db": 15.625404619421332,
-          "snr_linear": 36.52081510413346,
+          "frobenius_error": 1117.4003805069337,
+          "mse": 135.47999244325524,
+          "psnr": 26.81205197119208,
+          "rmse": 11.639587296947226,
+          "snr_db": 15.625404619421328,
+          "snr_linear": 36.52081510413343,
           "status": {
             "frobenius_error": "finite",
             "mse": "finite",
@@ -923,12 +923,12 @@
       }
     ],
     "volume": {
-      "frobenius_error": 4625.846207908991,
-      "mse": 48.3725159578134,
+      "frobenius_error": 4625.846207908992,
+      "mse": 48.372515957813405,
       "psnr": 31.284816843089235,
       "rmse": 6.95503529522413,
       "snr_db": 20.0841225380848,
-      "snr_linear": 101.95587444520203,
+      "snr_linear": 101.95587444520201,
       "status": {
         "frobenius_error": "finite",
         "mse": "finite",
@@ -941,10 +941,10 @@
   },
   "environment": {
     "arch": "x86_64",
-    "available_threads": 8,
-    "commit": "b5111438446454a9b95770c6f0da410965628409",
+    "available_threads": 28,
+    "commit": "52930d9e876b0e94ccc67cf6739fcfd4bbb4ab7a",
     "commit_kind": "checkout HEAD; not a clean-tree claim",
-    "cpu_model": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+    "cpu_model": "Intel(R) Core(TM) i7-14700F",
     "cuda": {
       "compiled": true,
       "status": "not probed for CPU execution"
@@ -954,16 +954,16 @@
     "fft_version_source": "resolved Cargo.lock embedded at build; explicit GPU runtime diagnostics below",
     "os": "linux",
     "package_version": "0.1.0",
-    "peak_rss_bytes": 138670080,
-    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "peak_rss_bytes": 315318272,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
     "source_hash_rule": "sorted production workspace paths UTF8 + NUL + u64 LE byte length + source bytes; excludes tests/docs/data",
-    "source_tree_sha256": "64a42a1d7d032927305f2fefafdf2197b77c39bafe61099ed9b68d31c578624c",
+    "source_tree_sha256": "4ecc941d13371f3ed9c671ab87d87aeb62494d8c65023edfbc818de3ed838671",
     "tensor_hash_definition": "core hash_tensor: SHA256(dtype UTF8 + each axis u64 LE + C-order precision-preserving float bytes)"
   },
   "hashes": {
     "clean": "252b29ccf96ab0b6d6ce309ab3f7935a6ad896629c66656d6c17aa2a9c601e9b",
     "observation": "13012e51a157057295036b64c2f4874213c8f6d177c8df7e3d139ccca052131f",
-    "output": "b0339ce07b11db700334c419ab96168c450abe73d421b64888074b49ce89e1d4"
+    "output": "d618eac006b4c5f4cd1cece691e55d53bf65068f24783ee4ca396e7280a2276f"
   },
   "noisy": {
     "aggregation": "one MSE over all voxels; not the mean of frame PSNR",
@@ -1914,8 +1914,8 @@
   ],
   "sigma": 30.0,
   "timing": {
-    "construction_and_calibration_seconds": 0.403444934,
-    "denoise_transfer_inclusive_seconds": 8.221303106
+    "construction_and_calibration_seconds": 0.32855874700000004,
+    "denoise_transfer_inclusive_seconds": 0.508227167
   },
   "transform": {
     "backend": "cpu",

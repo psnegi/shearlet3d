@@ -10,8 +10,8 @@ use std::sync::Arc;
 
 use ndarray::{Array3, ArrayView3};
 
-use num_traits::ToPrimitive;
 use crate::error::{Error, Result, checked_bytes, checked_product};
+use num_traits::ToPrimitive;
 
 #[derive(Clone, Debug)]
 pub struct RayCoordinates {
@@ -39,10 +39,14 @@ pub(crate) fn filled_cube<T: Clone>(support: usize, value: T) -> Result<Array3<T
 /// Unlike `uint16`, this conversion never clips an out-of-range coordinate.
 pub fn round_coordinate(value: f64, support: usize) -> Result<usize> {
     let rounded = value.round();
-    let integer = rounded.to_usize().filter(|&integer| integer >= 1 && integer <= support);
-    integer.map(|integer| integer - 1).ok_or_else(|| Error::InvalidInput(format!(
-        "ray coordinate {value} rounds outside one-based support 1..={support}"
-    )))
+    let integer = rounded
+        .to_usize()
+        .filter(|&integer| integer >= 1 && integer <= support);
+    integer.map(|integer| integer - 1).ok_or_else(|| {
+        Error::InvalidInput(format!(
+            "ray coordinate {value} rounds outside one-based support 1..={support}"
+        ))
+    })
 }
 
 /// Construct the original first cone before the constructor's final cone swap.
@@ -53,7 +57,9 @@ pub fn round_coordinate(value: f64, support: usize) -> Result<usize> {
 /// independently, just as integer assignments in `GenerateXYZ` are.
 pub fn generate_xyz(support: usize) -> Result<RayCoordinates> {
     if support < 2 {
-        return Err(Error::InvalidConfig("ray support must be at least two".into()));
+        return Err(Error::InvalidConfig(
+            "ray support must be at least two".into(),
+        ));
     }
     checked_product(&[support; 3])?;
     let mut x = filled_cube(support, usize::MAX)?;
@@ -105,10 +111,21 @@ pub fn generate_xyz(support: usize) -> Result<RayCoordinates> {
             }
         }
     }
-    if x.iter().chain(y.iter()).chain(z.iter()).any(|&v| v >= support) {
-        return Err(Error::InvalidInput("ray geometry contains an unfilled coordinate".into()));
+    if x.iter()
+        .chain(y.iter())
+        .chain(z.iter())
+        .any(|&v| v >= support)
+    {
+        return Err(Error::InvalidInput(
+            "ray geometry contains an unfilled coordinate".into(),
+        ));
     }
-    Ok(RayCoordinates { support, x: Arc::new(x), y: Arc::new(y), z: Arc::new(z) })
+    Ok(RayCoordinates {
+        support,
+        x: Arc::new(x),
+        y: Arc::new(y),
+        z: Arc::new(z),
+    })
 }
 
 /// Returned filter cone order: dominant Cartesian axes **2, 1, 3** (one-based).
@@ -138,7 +155,9 @@ fn validate_coordinates(coordinates: &RayCoordinates) -> Result<()> {
         || coordinates.y.shape() != shape
         || coordinates.z.shape() != shape
     {
-        return Err(Error::InvalidInput("coordinate arrays must share their cubic support".into()));
+        return Err(Error::InvalidInput(
+            "coordinate arrays must share their cubic support".into(),
+        ));
     }
     Ok(())
 }
@@ -152,11 +171,15 @@ pub fn polar_to_cartesian(
 ) -> Result<Array3<f64>> {
     let expected = ranges.map(|[start, end]| end.checked_sub(start).and_then(|v| v.checked_add(1)));
     if expected.iter().any(Option::is_none) {
-        return Err(Error::InvalidInput("radial ranges must be increasing inclusive intervals".into()));
+        return Err(Error::InvalidInput(
+            "radial ranges must be increasing inclusive intervals".into(),
+        ));
     }
     let expected = expected.map(Option::unwrap);
     if radial.shape() != expected {
-        return Err(Error::InvalidInput(format!("radial values must have shape {expected:?}")));
+        return Err(Error::InvalidInput(format!(
+            "radial values must have shape {expected:?}"
+        )));
     }
     rasterize_with(coordinates, ranges, |i, k, j| {
         radial[[i - ranges[0][0], k - ranges[1][0], j - ranges[2][0]]]
@@ -171,13 +194,19 @@ pub(crate) fn rasterize_with(
     validate_coordinates(coordinates)?;
     let n = coordinates.support;
     if ranges.iter().any(|&[start, end]| start > end || end >= n) {
-        return Err(Error::InvalidInput("radial range lies outside the coordinate support".into()));
+        return Err(Error::InvalidInput(
+            "radial range lies outside the coordinate support".into(),
+        ));
     }
     let mut result = filled_cube(n, 0.0)?;
     for j in ranges[2][0]..=ranges[2][1] {
         for i in ranges[0][0]..=ranges[0][1] {
             for k in ranges[1][0]..=ranges[1][1] {
-                let target = [coordinates.x[[i, k, j]], coordinates.y[[i, k, j]], coordinates.z[[i, k, j]]];
+                let target = [
+                    coordinates.x[[i, k, j]],
+                    coordinates.y[[i, k, j]],
+                    coordinates.z[[i, k, j]],
+                ];
                 let destination = result.get_mut(target).ok_or_else(|| {
                     Error::InvalidInput("Cartesian ray coordinate lies outside its support".into())
                 })?;
@@ -197,7 +226,11 @@ pub fn multiplicity(coordinates: &RayCoordinates) -> Result<Array3<usize>> {
     for j in 0..n {
         for i in 0..n {
             for k in 0..n {
-                let target = [coordinates.x[[i, k, j]], coordinates.y[[i, k, j]], coordinates.z[[i, k, j]]];
+                let target = [
+                    coordinates.x[[i, k, j]],
+                    coordinates.y[[i, k, j]],
+                    coordinates.z[[i, k, j]],
+                ];
                 let count = result.get_mut(target).ok_or_else(|| {
                     Error::InvalidInput("Cartesian ray coordinate lies outside its support".into())
                 })?;
